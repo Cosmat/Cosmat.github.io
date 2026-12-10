@@ -16,11 +16,19 @@
   html{scroll-behavior:smooth}
   body{background:var(--bg);color:var(--ink);font:15px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
+  img{display:block;width:100%;height:100%;object-fit:cover}
   .wrap{max-width:640px;margin:0 auto;padding:0 20px}
   .cap{font-size:10.5px;letter-spacing:2.4px;text-transform:uppercase;color:var(--muted)}
 
-  /* top */
-  .top{display:flex;align-items:center;justify-content:space-between;padding:22px 0 4px}
+  /* reveal animation */
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  .rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+
+  /* header */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:22px 0 4px;position:sticky;top:0;z-index:40;
+    background:rgba(251,246,242,.92);backdrop-filter:blur(10px);transition:padding .3s}
+  .top.small{padding:10px 0 2px;box-shadow:0 6px 18px -16px rgba(110,70,70,.5)}
   .brand{display:flex;align-items:center;gap:10px}
   .mono{width:34px;height:34px;border-radius:50%;background:var(--blush);color:var(--rose-deep);
     display:grid;place-items:center;font:italic 700 19px var(--serif)}
@@ -29,37 +37,61 @@
   .top .link{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--rose-deep);border-bottom:1px solid var(--line);padding-bottom:3px}
 
   /* hero */
-  .hero{padding:44px 0 30px;text-align:center}
-  .hero .eyebrow{font-size:10.5px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
-  h1{font:italic 700 64px/1.08 var(--serif);letter-spacing:.5px;margin:18px 0 8px}
-  h1 span{display:block;font:italic 400 27px/1.3 var(--serif);color:var(--rose-deep);margin-top:6px}
-  .flourish{width:64px;height:1px;background:var(--rose);margin:26px auto;position:relative}
-  .flourish:after{content:"✦";position:absolute;top:-9px;left:50%;transform:translateX(-50%);
-    background:var(--bg);padding:0 10px;color:var(--rose);font-size:11px}
-  .sub{max-width:420px;margin:0 auto;color:#6e5252;font-size:14px;line-height:1.8}
-  .pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:24px}
-  .pill{font-size:11px;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:#7a5f5c}
-  .pill.live{color:#6f8f72;border-color:#e0e9dd;background:#f3f8f1}
-  .hero-actions{margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .hero{padding:26px 0 10px}
+  .hero-card{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);height:330px}
+  .hero-card .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,42,43,.05) 0%,rgba(60,42,43,.55) 78%)}
+  .hero-card .caption{position:absolute;left:18px;right:18px;bottom:16px;color:#fff}
+  .hero-card .caption .cap{color:rgba(255,255,255,.75)}
+  .hero-card .caption h1{font:italic 700 46px/1.05 var(--serif);margin:6px 0 4px}
+  .hero-card .caption .sub{font:400 14px var(--serif);font-style:italic;opacity:.95}
+  .hero-badges{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .hb{display:inline-flex;align-items:center;gap:7px;font-size:12px;background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:8px 14px;color:#7a5f5c}
+  .hb .y{color:#e8b13a;font-size:13px}
+  .hb.live{color:#6f8f72;border-color:#e0e9dd;background:#f3f8f1}
+  .hero-actions{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
   .btn{display:inline-block;padding:16px 34px;border-radius:999px;font-size:13px;letter-spacing:.4px;border:1px solid transparent}
   .btn.p{background:var(--rose-deep);color:#fff}
   .btn.g{border-color:var(--line);color:#7a5f5c;background:transparent}
 
-  /* info strip */
-  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 42px}
-  .ic{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 12px;text-align:center}
-  .ic .l{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
-  .ic .v{font:italic 700 15px var(--serif)}
-  .ic small{display:block;font:400 11px var(--sans);color:var(--muted);margin-top:4px}
+  /* marquee */
+  .mq{overflow:hidden;margin:22px 0 34px;border-block:1px solid var(--line);padding:10px 0}
+  .mq-in{display:flex;gap:34px;width:max-content;animation:mqm 26s linear infinite}
+  .mq span{font:italic 700 17px var(--serif);color:#b08d84;white-space:nowrap}
+  .mq i{color:var(--rose);font-style:normal}
+  @keyframes mqm{to{transform:translateX(-50%)}}
+
+  /* photos strip + gallery */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .gt{border-radius:16px;overflow:hidden;height:104px;border:1px solid var(--line);background:#f3ece8;position:relative;cursor:zoom-in}
+  .gt.big{grid-column:span 2;grid-row:span 2;height:216px}
+  .gt .zn{position:absolute;left:8px;bottom:7px;font-size:9px;letter-spacing:1.6px;text-transform:uppercase;
+    color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .lb{position:fixed;inset:0;background:rgba(40,26,26,.92);display:none;place-items:center;z-index:100;padding:16px}
+  .lb.on{display:grid}
+  .lb img{max-width:100%;max-height:82vh;width:auto;height:auto;object-fit:contain;border-radius:12px}
+  .lb .x{position:absolute;top:14px;right:18px;color:#fff;font-size:15px;background:none;border:1px solid rgba(255,255,255,.4);
+    border-radius:999px;padding:8px 14px;cursor:pointer}
+  .lb .nav{position:absolute;bottom:22px;display:flex;gap:12px}
+  .lb .nav button{background:none;border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:10px 16px;font-size:13px;cursor:pointer}
+  .lb .counter{position:absolute;top:16px;left:18px;color:rgba(255,255,255,.85);font-size:13px}
+  .photo-note{font-size:11px;color:var(--muted);text-align:center;margin-top:10px}
 
   /* sections */
-  section{margin-bottom:46px}
-  .sec-head{text-align:center;margin-bottom:22px}
-  .sec-head .cap{display:block;margin-bottom:8px}
+  section{margin-bottom:44px}
+  .sec-head{text-align:center;margin-bottom:20px}
   h2{font:italic 700 30px var(--serif);text-align:center}
+  .sec-sub{font-size:13px;color:#6e5252;text-align:center;max-width:420px;margin:8px auto 0}
+
+  /* tabs */
+  .tabs{display:flex;gap:8px;justify-content:center;margin-bottom:16px}
+  .tab{font-size:13px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:#7a5f5c;cursor:pointer}
+  .tab.on{background:var(--rose-deep);color:#fff;border-color:transparent}
+  .pane{display:none}
+  .pane.on{display:block;animation:fi .35s ease}
+  @keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
 
   .menu{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:8px 24px}
-  .m-group{padding:16px 0 6px;font:italic 700 19px var(--serif);color:var(--rose-deep)}
   .m-row{display:flex;align-items:baseline;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
   .m-row:last-child{border:0}
   .m-row .t{font-size:14px}
@@ -67,19 +99,56 @@
   .m-row .d{flex:1;border-bottom:1px dotted #e0c8c2}
   .m-row .p{font:italic 700 14px var(--serif);white-space:nowrap;color:var(--rose-deep)}
   .m-row .p.ask{font:400 11px var(--sans);color:var(--muted);font-style:normal}
-
   .note{background:var(--blush);border-radius:18px;padding:18px 20px;font-size:13px;color:#7a5252;line-height:1.7;margin-top:14px}
 
+  /* why + counters */
+  .counters{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+  .cn{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 8px;text-align:center}
+  .cn .v{font:italic 700 30px var(--serif);color:var(--rose-deep)}
+  .cn .l{font-size:9.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);margin-top:4px}
   .pr{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
   .pr:last-child{border:0}
   .pr .n{font:italic 700 26px var(--serif);color:var(--rose);min-width:34px}
   .pr h3{font:italic 700 18px var(--serif);margin-bottom:5px}
   .pr p{font-size:13px;color:#6e5252;line-height:1.75}
 
+  /* pain box (from real reviews) */
+  .pain{background:linear-gradient(135deg,#fff 0%,var(--blush) 100%);border:1px solid var(--line);border-radius:22px;
+    padding:24px 22px;display:flex;gap:16px;align-items:flex-start}
+  .pain .ic{font-size:26px;line-height:1}
+  .pain h3{font:italic 700 20px var(--serif);margin-bottom:6px}
+  .pain p{font-size:13px;color:#6e5252;line-height:1.75}
+
+  /* reviews */
+  .revs{position:relative;overflow:hidden;border-radius:24px;background:var(--card);border:1px solid var(--line);padding:28px 24px 20px}
+  .revs .q{font:italic 700 60px var(--serif);color:var(--blush);position:absolute;top:2px;left:14px}
+  .rev-track{position:relative;min-height:150px}
+  .rev{display:none}
+  .rev.on{display:block;animation:fi .5s ease}
+  .rev p{font:italic 400 15px/1.8 var(--serif);color:#54403f;margin:8px 0 14px}
+  .rev .who{font-size:12px;color:var(--muted)}
+  .rev .who b{color:var(--rose-deep);font-weight:600}
+  .rev-dots{display:flex;gap:8px;justify-content:center;margin-top:14px}
+  .dot{width:7px;height:7px;border-radius:50%;background:#ecdcd6;cursor:pointer;border:0;padding:0}
+  .dot.on{background:var(--rose)}
+  .revs .src{font-size:10px;color:var(--muted);text-align:center;margin-top:12px}
+  .revs .src a{color:var(--rose-deep)}
+
+  /* faq */
+  .faq{border:1px solid var(--line);border-radius:24px;overflow:hidden}
+  .f{border-bottom:1px solid var(--line)}
+  .f:last-child{border:0}
+  .f-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:20px 22px;background:var(--card);border:0;cursor:pointer;text-align:left}
+  .f-q span{font:italic 700 17px var(--serif)}
+  .f-q i{font-style:normal;color:var(--rose-deep);font-size:18px;transition:transform .3s}
+  .f.on .f-q i{transform:rotate(45deg)}
+  .f-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .f-a p{padding:0 22px 20px;font-size:13px;color:#6e5252;line-height:1.75}
+
   /* booking */
   .book{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px 24px;box-shadow:var(--shadow)}
   .book h2{margin-bottom:6px}
-  .book .sub{font-size:13px;text-align:center;margin-bottom:22px}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   label{display:block;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
   input,select,textarea{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:14px;
@@ -88,6 +157,7 @@
   textarea{min-height:80px;resize:vertical}
   .submit{width:100%;margin-top:22px;padding:17px;border-radius:999px;background:var(--rose-deep);color:#fff;
     border:0;font:600 14px var(--sans);letter-spacing:.4px;cursor:pointer}
+  .submit:active{transform:scale(.98)}
   .fine{font-size:11px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.6}
   .done{display:none;text-align:center;padding:10px 0}
   .done h3{font:italic 700 24px var(--serif);color:var(--rose-deep);margin-bottom:8px}
@@ -98,7 +168,7 @@
   .cbox .l{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
   .cbox .v{font:italic 700 15px/1.7 var(--serif)}
 
-  footer{padding:34px 0 110px;text-align:center}
+  footer{padding:36px 0 110px;text-align:center}
   footer .mono{margin:0 auto 14px}
   footer .t{font:italic 700 20px var(--serif)}
   footer p{font-size:12px;color:var(--muted);line-height:1.9;margin-top:12px}
@@ -106,9 +176,11 @@
   .mobile-bar{display:none}
 
   @media (max-width:560px){
-    h1{font-size:52px}
-    .strip{grid-template-columns:1fr 1fr}
-    .ic:nth-child(3){display:none}
+    .hero-card .caption h1{font-size:38px}
+    .hero-card{height:280px}
+    .counters{grid-template-columns:1fr 1fr 1fr;gap:8px}
+    .cn .v{font-size:24px}
+    .g{height:88px}.g.big{height:184px}
     .mobile-bar{position:fixed;left:0;right:0;bottom:0;display:block;z-index:50;
       background:rgba(251,246,242,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 20px}
     .mobile-bar a{display:block;padding:15px;border-radius:999px;background:var(--rose-deep);color:#fff;text-align:center;font-size:14px}
@@ -121,7 +193,7 @@
 
 <div class="wrap">
 
-  <header class="top">
+  <header class="top" id="topBar">
     <div class="brand">
       <span class="mono">З</span>
       <span class="name">Зара<small>Нижний Тагил</small></span>
@@ -130,74 +202,138 @@
   </header>
 
   <div class="hero">
-    <div class="eyebrow">парикмахерская и ногтевая студия</div>
-    <h1>Зара<span>волосы и ногти рядом с домом</span></h1>
-    <div class="flourish"></div>
-    <p class="sub">Стрижки, окрашивание, маникюр и наращивание ногтей — в одной студии на Победы. Запишитесь за минуту, без лишних звонков и уточнений.</p>
-    <div class="pills">
-      <span class="pill live" id="statusPill"><span id="statusText">…</span></span>
-      <span class="pill">Ежедневно 9:00–20:00</span>
-      <span class="pill">ул. Победы, 45</span>
+    <div class="hero-card rv in">
+      <img src="img/hero_vhod.jpg" alt="Вход в салон Зара — ул. Победы, 45">
+      <div class="scrim"></div>
+      <div class="caption">
+        <div class="cap">парикмахерская и ногтевая студия</div>
+        <h1>Зара</h1>
+        <div class="sub">волосы и ногти рядом с домом</div>
+      </div>
     </div>
-    <div class="hero-actions">
+    <div class="hero-badges rv d1 in">
+      <span class="hb live"><span id="statusText">…</span></span>
+      <span class="hb"><span class="y">★</span> 4,3 на Яндексе · 19 отзывов</span>
+      <span class="hb">Ежедневно 9:00–20:00</span>
+    </div>
+    <div class="hero-actions rv d2 in">
       <a class="btn p" href="#book">Записаться онлайн</a>
-      <a class="btn g" href="#menu">Посмотреть услуги</a>
+      <a class="btn g" href="#menu">Услуги и цены</a>
     </div>
   </div>
 
-  <div class="strip">
-    <div class="ic"><div class="l">Адрес</div><div class="v">ул. Победы, 45</div><small>корп. 2, Нижний Тагил</small></div>
-    <div class="ic"><div class="l">Сегодня</div><div class="v">9:00 — 20:00</div><small>каждый день</small></div>
-    <div class="ic"><div class="l">Из прайса</div><div class="v">от 150 ₽</div><small>женская стрижка</small></div>
+  <div class="mq" aria-hidden="true">
+    <div class="mq-in" id="mqTrack"></div>
   </div>
+
+  <section>
+    <div class="sec-head rv"><span class="cap">Как это выглядит</span><h2>Наш салон</h2></div>
+    <div class="gallery rv d1" id="gallery">
+      <div class="gt big" data-i="0"><img src="img/hero_vhod.jpg" alt="Вход в салон"><span class="zn">вход</span></div>
+      <div class="gt" data-i="1"><img src="img/vitrina_zaly.jpg" alt="Витрина салона"><span class="zn">мужской и женский зал</span></div>
+      <div class="gt" data-i="2"><img src="img/facade5.jpg" alt="Фасад"><span class="zn">вывеска</span></div>
+      <div class="gt" data-i="3"><img src="img/facade3.jpg" alt="Фасад со стороны улицы"><span class="zn">ул. Победы, 45</span></div>
+      <div class="gt" data-i="4"><img src="img/okno_zapis.jpg" alt="Окно салона"><span class="zn">окно</span></div>
+    </div>
+    <div class="photo-note">фотографии салона — с Яндекс.Карт, снято по реальному адресу</div>
+  </section>
 
   <section id="menu">
-    <div class="sec-head"><span class="cap">Услуги</span><h2>Наш прайс</h2></div>
-    <div class="menu">
-      <div class="m-group">Волосы</div>
-      <div class="m-row"><span class="t">Женская стрижка<small>подбор формы, укладка</small></span><span class="d"></span><span class="p">150 — 500 ₽</span></div>
-      <div class="m-row"><span class="t">Мужская стрижка<small>машинка и ножницы</small></span><span class="d"></span><span class="p">100 — 350 ₽</span></div>
-      <div class="m-row"><span class="t">Окрашивание и уход<small>тон, сложные техники, восстановление</small></span><span class="d"></span><span class="p ask">по запросу</span></div>
-      <div class="m-row"><span class="t">Укладка и причёска<small>повседневная и вечерняя</small></span><span class="d"></span><span class="p ask">по запросу</span></div>
-      <div class="m-group">Ногти</div>
-      <div class="m-row"><span class="t">Маникюр классический с покрытием</span><span class="d"></span><span class="p">300 ₽</span></div>
-      <div class="m-row"><span class="t">Гель-лак, укрепление, дизайн<small>покрытие и сложный дизайн</small></span><span class="d"></span><span class="p ask">по запросу</span></div>
-      <div class="m-row"><span class="t">Педикюр<small>с покрытием и без</small></span><span class="d"></span><span class="p ask">по запросу</span></div>
-      <div class="m-row"><span class="t">Наращивание ногтей<small>любые формы и длина</small></span><span class="d"></span><span class="p ask">по запросу</span></div>
+    <div class="sec-head rv"><span class="cap">Услуги</span><h2>Прайс</h2>
+      <p class="sec-sub">Цены — как в справочниках. Полный прайс назовём по телефону или в переписке.</p>
     </div>
-    <div class="note">Полный прайс уточняйте у администратора — или оставьте заявку, и мы назовём точную цену по вашей услуге.</div>
+    <div class="tabs rv d1">
+      <button class="tab on" data-tab="hair">Волосы</button>
+      <button class="tab" data-tab="nails">Ногти</button>
+    </div>
+    <div class="menu rv d2">
+      <div class="pane on" id="hair">
+        <div class="m-row"><span class="t">Женская стрижка<small>подбор формы, укладка</small></span><span class="d"></span><span class="p">150 — 500 ₽</span></div>
+        <div class="m-row"><span class="t">Мужская стрижка<small>машинка и ножницы, борода</small></span><span class="d"></span><span class="p">100 — 350 ₽</span></div>
+        <div class="m-row"><span class="t">Окрашивание и уход<small>тон, сложные техники, восстановление</small></span><span class="d"></span><span class="p ask">по запросу</span></div>
+        <div class="m-row"><span class="t">Укладка и причёска<small>повседневная и вечерняя</small></span><span class="d"></span><span class="p ask">по запросу</span></div>
+      </div>
+      <div class="pane" id="nails">
+        <div class="m-row"><span class="t">Маникюр классический с покрытием</span><span class="d"></span><span class="p">300 ₽</span></div>
+        <div class="m-row"><span class="t">Гель-лак, укрепление, дизайн<small>покрытие и сложный дизайн</small></span><span class="d"></span><span class="p ask">по запросу</span></div>
+        <div class="m-row"><span class="t">Педикюр<small>с покрытием и без</small></span><span class="d"></span><span class="p ask">по запросу</span></div>
+        <div class="m-row"><span class="t">Наращивание ногтей<small>любые формы и длина</small></span><span class="d"></span><span class="p ask">по запросу</span></div>
+      </div>
+    </div>
+    <div class="note rv d2">Напишите, какая услуга нужна и когда вам удобно — администратор перезвонит и назовёт точную цену. Без уточнений «а вы записали?».</div>
   </section>
 
   <section>
-    <div class="sec-head"><span class="cap">Почему мы</span><h2>Три причины прийти</h2></div>
-    <div class="pr"><span class="n">i.</span><div><h3>Запись за минуту</h3><p>Выбираете услугу и время на сайте — заявка приходит администратору, мы перезваниваем и подтверждаем. Без уточнений «а вы записали?».</p></div></div>
-    <div class="pr"><span class="n">ii.</span><div><h3>Волосы и ногти за один визит</h3><p>Парикмахерская и ногтевая студия в одном месте: стрижка и маникюр подряд, одна запись вместо двух.</p></div></div>
-    <div class="pr"><span class="n">iii.</span><div><h3>Каждый день до вечера</h3><p>Работаем ежедневно с 9:00 до 20:00: можно до работы, после работы и в выходные — без ожидания записи на неделю вперёд.</p></div></div>
+    <div class="sec-head rv"><span class="cap">Почему мы</span><h2>Три причины прийти</h2></div>
+    <div class="counters rv d1">
+      <div class="cn"><div class="v" data-n="4,3">4,3</div><div class="l">оценка на Яндексе</div></div>
+      <div class="cn"><div class="v" data-n="19">19</div><div class="l">отзывов</div></div>
+      <div class="cn"><div class="v" data-n="11">11</div><div class="l">фото салона</div></div>
+    </div>
+    <div class="pr rv d1"><span class="n">i.</span><div><h3>Волосы и ногти за один визит</h3><p>Парикмахерская и ногтевая студия в одном месте: стрижка и маникюр подряд, одна запись вместо двух.</p></div></div>
+    <div class="pr rv d1"><span class="n">ii.</span><div><h3>Мужской и женский залы</h3><p>Оба зала — со своими мастерами и входом с той же стороны, чтобы ждать очередь вместе.</p></div></div>
+    <div class="pr rv d1"><span class="n">iii.</span><div><h3>Каждый день до вечера</h3><p>Ежедневно с 9:00 до 20:00: можно до работы, после работы и в выходных.</p></div></div>
+  </section>
+
+  <section>
+    <div class="pain rv">
+      <span class="ic">✆</span>
+      <div>
+        <h3>«Не дозвониться» — знакомая проблема</h3>
+        <p>Многие салоны держат телефон занятым в часы пик. У нас оставьте заявку здесь — администратор перезвонит вам сам, и запись не потеряется в пропущенном звонке.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head rv"><span class="cap">Отзывы</span><h2>Что пишут гости</h2>
+      <p class="sec-sub">Реальные отзывы с Яндекс.Карт — без правок, вместе с их плюсами и минусами.</p>
+    </div>
+    <div class="revs rv d1">
+      <div class="q">“</div>
+      <div class="rev-track" id="revTrack"></div>
+      <div class="rev-dots" id="revDots"></div>
+      <div class="src">источник — <a href="https://yandex.ru/maps/org/zara/1680404873/" target="_blank" rel="noopener">Яндекс.Карты · Зара</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head rv"><span class="cap">Вопросы</span><h2>Коротко о важном</h2></div>
+    <div class="faq rv d1" id="faq">
+      <div class="f"><button class="f-q"><span>Как записаться?</span><i>✚</i></button><div class="f-a"><p>Три способа: заявка на этой странице, звонок администратору и запись в мессенджерах — какая вам ближе. Если не дозвонились, оставьте заявку и мы перезвоним вам.</p></div></div>
+      <div class="f"><button class="f-q"><span>Когда лучше прийти?</span><i>✚</i></button><div class="f-a"><p>Мы работаем ежедневно с 9:00 до 20:00. До обеда и будние утра — обычно свободнее; после 18:00 и в выходные лучше записаться заранее.</p></div></div>
+      <div class="f"><button class="f-q"><span>Сколько стоит стрижка?</span><i>✚</i></button><div class="f-a"><p>Женская — от 150 до 500 ₽ в зависимости от длины и сложности, мужская — от 100 ₽. Точную цифру скажем до визита, чтобы не было неожиданностей на кассе.</p></div></div>
+      <div class="f"><button class="f-q"><span>Можно маникюр и стрижку одним визитом?</span><i>✚</i></button><div class="f-a"><p>Да, мы делаем и волосы, и ногти: мастер по волосам и мастер маникюра принимают в один день, вам достаточно сделать одну запись на оба времени подряд.</p></div></div>
+    </div>
   </section>
 
   <section id="book">
-    <div class="book">
+    <div class="book rv">
       <h2>Записаться</h2>
-      <p class="sub">Оставьте заявку — администратор перезвонит и подтвердит время. Обычно в течение часа в рабочее время.</p>
+      <p style="font-size:13px;text-align:center;color:#6e5252;margin:8px 0 20px">Оставьте заявку — администратор перезвонит и подтвердит время. Обычно в течение часа в рабочее время.</p>
       <form id="orderForm" onsubmit="return submitOrder(event)">
         <div class="grid2">
           <div><label>Ваше имя</label><input id="fName" required placeholder="Как к вам обращаться"></div>
           <div><label>Телефон</label><input id="fPhone" required type="tel" placeholder="+7 ___ ___-__-__"></div>
         </div>
-        <label>Услуга</label>
-        <select id="fService">
-          <option>Стрижка</option>
-          <option>Окрашивание / уход</option>
-          <option>Маникюр</option>
-          <option>Наращивание ногтей</option>
-          <option>Педикюр</option>
-          <option>Другое</option>
-        </select>
+        <div class="grid2">
+          <div><label>Услуга</label>
+            <select id="fService">
+              <option>Стрижка</option>
+              <option>Окрашивание / уход</option>
+              <option>Маникюр</option>
+              <option>Педикюр</option>
+              <option>Наращивание ногтей</option>
+              <option>Другое</option>
+            </select></div>
+          <div><label>Мастер (если есть)</label><input id="fMaster" placeholder="Например: Лариса (по вашему отзыву)"></div>
+        </div>
         <label>Удобное время</label>
-        <input id="fWhen" placeholder="Например: завтра после 18:00 или любое время">
+        <input id="fWhen" required placeholder="Например: вторник, после 18:00 или любое время">
         <label>Комментарий (необязательно)</label>
-        <textarea id="fNote" placeholder="Пожелания: мастер, оттенок, длина и т.д."></textarea>
+        <textarea id="fNote" placeholder="Пожелания: мастер, оттенок, длина, борода…"></textarea>
         <button class="submit" type="submit">Отправить заявку</button>
+        <div class="fine">Нажимая «Отправить», вы соглашаетесь с обработкой данных для связи по записи.</div>
       </form>
       <div class="done" id="doneBlock">
         <h3>Заявка записана ✓</h3>
@@ -214,28 +350,142 @@
     <span class="mono">З</span>
     <div class="t">Зара</div>
     <p>парикмахерская и ногтевая студия<br>ул. Победы, 45, корп. 2 · Нижний Тагил<br><a href="tel:+79530571305">+7 (953) 057-13-05</a><br>ежедневно 9:00 — 20:00</p>
-    <div class="fine">© <span id="year"></span> Зара · Нижний Тагил · страница и запись сделаны для удобства клиентов</div>
+    <div class="fine">© <span id="year"></span> Зара · Нижний Тагил · оценочная страница-демо · <a href="https://yandex.ru/maps/org/zara/1680404873/" target="_blank" rel="noopener">источник фото и отзывов</a></div>
   </footer>
 
 </div>
 
 <div class="mobile-bar"><a href="#book">Записаться онлайн</a></div>
 
+<div class="lb" id="lightbox">
+  <button class="x" id="lbClose">✕ закрыть</button>
+  <div class="counter" id="lbCount">1 / 5</div>
+  <img id="lbImg" src="" alt="">
+  <div class="nav">
+    <button id="lbPrev">← назад</button>
+    <button id="lbNext">дальше →</button>
+  </div>
+</div>
+
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
+
+/* --- marquee --- */
+(function(){
+  var items = ['стрижки','маникюр','наращивание ногтей','окрашивание','мужской и женский зал','ежедневно до 20:00','ул. Победы, 45'];
+  var seq = items.concat(items);
+  document.getElementById('mqTrack').innerHTML = seq.map(function(t){return '<span>'+t+' <i>✦</i></span>'}).join('');
+})();
+
+/* --- live status (hours 9:00-20:00 daily) --- */
 (function(){
   var now = new Date(), h = now.getHours() + now.getMinutes()/60;
-  var open = h >= 9 && h < 20; // Зара — ежедневно 9:00–20:00
+  var open = h >= 9 && h < 20;
   var t = document.getElementById('statusText');
-  var p = document.getElementById('statusPill');
   t.textContent = open ? 'Сейчас открыто · до 20:00' : 'Сейчас закрыто · откроемся в 9:00';
-  p.style.color = open ? '#6f8f72' : '#a9707b';
+  document.querySelector('.hb.live').style.color = open ? '#6f8f72' : '#a9707b';
 })();
+
+/* --- scroll reveal + sticky header --- */
+(function(){
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){ if(!el.classList.contains('in')) io.observe(el); });
+  var bar = document.getElementById('topBar');
+  addEventListener('scroll', function(){
+    bar.classList.toggle('small', scrollY > 60);
+  }, {passive:true});
+})();
+
+/* --- gallery lightbox --- */
+(function(){
+  var photos = ['img/hero_vhod.jpg','img/vitrina_zaly.jpg','img/facade5.jpg','img/facade3.jpg','img/okno_zapis.jpg','img/facade2.jpg','img/facade4.jpg','img/facade6.jpg'];
+  var i = 0;
+  var lb = document.getElementById('lightbox'), img = document.getElementById('lbImg'), cnt = document.getElementById('lbCount');
+  function show(n){
+    i = (n + photos.length) % photos.length;
+    img.src = photos[i]; cnt.textContent = (i+1) + ' / ' + photos.length;
+  }
+  document.querySelectorAll('.gt').forEach(function(g){
+    g.addEventListener('click', function(){ show(+g.dataset.i); lb.classList.add('on'); document.body.style.overflow='hidden'; });
+  });
+  document.getElementById('lbClose').onclick = function(){ lb.classList.remove('on'); document.body.style.overflow=''; };
+  document.getElementById('lbPrev').onclick = function(e){ e.stopPropagation(); show(i-1); };
+  document.getElementById('lbNext').onclick = function(e){ e.stopPropagation(); show(i+1); };
+  lb.addEventListener('click', function(e){ if(e.target === lb){ lb.classList.remove('on'); document.body.style.overflow=''; } });
+  addEventListener('keydown', function(e){
+    if(!lb.classList.contains('on')) return;
+    if(e.key === 'Escape') lb.classList.remove('on');
+    if(e.key === 'ArrowRight') show(i+1);
+    if(e.key === 'ArrowLeft') show(i-1);
+  });
+})();
+
+/* --- tabs --- */
+(function(){
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.classList.remove('on'); });
+      document.querySelectorAll('.pane').forEach(function(p){ p.classList.remove('on'); });
+      t.classList.add('on');
+      document.getElementById(t.dataset.tab).classList.add('on');
+    });
+  });
+})();
+
+/* --- reviews carousel (real, Yandex, 4.3/19) --- */
+(function(){
+  var REV = [
+    {t:'Очень нравится, все мастера хорошие, доброжелательные, хочу выразить благодарность мастеру Ларисе, очень понравилась стрижка, просто супер. Всем здоровья, успехов.', w:'Татьяна', d:'Яндекс.Карты, 2025'},
+    {t:'Самое моё любимое место, всей семьёй ходим к парикмахеру Ларисе, мастер своего дела, приятная обстановка', w:'Татьяна Шрейдер', d:'Яндекс.Карты, 2024'},
+    {t:'Компетентность мастеров, знание своего дела. Помощь с выбором стрижки, стиля, цвета... Доброе, квалифицированное обслуживание!', w:'Ольга Дом', d:'Яндекс.Карты, 2023'},
+    {t:'Девочки стригут отлично, легко. Посещаю эту парикмахерскую давно! Негатива не было ни разу! И бороду делают супер!', w:'Antonioboroda88888', d:'Яндекс.Карты, 2023'},
+    {t:'Приветливый персонал. Девочки знают своё дело. Да и стоимость услуг приемлемая.', w:'Ирина Михайлова', d:'Яндекс.Карты, 2020'},
+    {t:'Хорошая парикмахерская и цены не кусаются. Рекомендую.', w:'Кирилл Васильевич', d:'Яндекс.Карты, 2020'},
+    {t:'Частенько очередь… а чтобы записаться на определённое время, не дозвониться. Трубку не берут.', w:'ттт', d:'Яндекс.Карты, 2023'},
+    {t:'Не возможно дозвониться', w:'ирина ивагова', d:'Яндекс.Карты, 2026'}
+  ];
+  var track = document.getElementById('revTrack'), dots = document.getElementById('revDots'), cur = 0, timer;
+  REV.forEach(function(r, n){
+    var d = document.createElement('div');
+    d.className = 'rev' + (n===0 ? ' on' : '');
+    d.innerHTML = '<p>' + r.t + '</p><div class="who"><b>' + r.w + '</b> · ' + r.d + '</div>';
+    track.appendChild(d);
+    var b = document.createElement('button');
+    b.className = 'dot' + (n===0 ? ' on' : '');
+    b.onclick = function(){ show(n); restart(); };
+    dots.appendChild(b);
+  });
+  function show(n){
+    cur = (n + REV.length) % REV.length;
+    document.querySelectorAll('.rev').forEach(function(el, i){ el.classList.toggle('on', i === cur); });
+    document.querySelectorAll('.dot').forEach(function(el, i){ el.classList.toggle('on', i === cur); });
+  }
+  function restart(){ clearInterval(timer); timer = setInterval(function(){ show(cur+1); }, 6500); }
+  restart();
+})();
+
+/* --- faq --- */
+(function(){
+  document.querySelectorAll('.f-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var f = q.parentElement, a = f.querySelector('.f-a');
+      var open = f.classList.contains('on');
+      document.querySelectorAll('.f').forEach(function(x){ x.classList.remove('on'); x.querySelector('.f-a').style.maxHeight = null; });
+      if(!open){ f.classList.add('on'); a.style.maxHeight = a.scrollHeight + 'px'; }
+    });
+  });
+})();
+
+/* --- form --- */
 function submitOrder(e){
   e.preventDefault();
   var o = {name:document.getElementById('fName').value.trim(),
            phone:document.getElementById('fPhone').value.trim(),
            service:document.getElementById('fService').value,
+           master:document.getElementById('fMaster').value.trim(),
            when:document.getElementById('fWhen').value.trim(),
            note:document.getElementById('fNote').value.trim(),
            created:new Date().toISOString()};
