@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЭТО БАЗА — барбершоп на Карла Маркса, 44 · стрижка, бритьё, борода · Нижний Тагил</title>
+<meta name="description" content="Барбершоп «ЭТО БАЗА» в Нижнем Тагиле: стрижка, бритьё, борода, уход. Актуальный прайс, запись онлайн, адрес: Карла Маркса, 44.">
+<style>
+  :root{
+    --bg:#14100e;
+    --bg2:#1c1614;
+    --card:#221a17;
+    --red:#b5342a;
+    --red2:#d4453a;
+    --cream:#f2e8df;
+    --muted:#b3a49a;
+    --line:rgba(242,232,223,.14);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--cream);font-family:"Segoe UI",Arial,sans-serif;line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px}
+
+  /* top bar */
+  .top{display:flex;justify-content:space-between;align-items:center;gap:10px;
+       padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .top .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .top .brand i{color:var(--red2);font-style:normal}
+  .top .tel{color:var(--muted)}
+  .top .tel b{color:var(--cream);font-weight:600}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:#000}
+  .hero .slides{position:absolute;inset:0}
+  .hero .slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease,transform 8s linear}
+  .hero .slide.on{opacity:1;transform:scale(1.07)}
+  .hero .slide img{width:100%;height:100%;object-fit:cover;filter:grayscale(.15) contrast(1.06) brightness(.52)}
+  .hero:after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(10,6,6,.5),rgba(14,10,9,.92))}
+  .hero .in{position:relative;z-index:2;padding:84px 0 56px}
+  .kicker{color:var(--red2);letter-spacing:.24em;font-size:12px;text-transform:uppercase;margin:0 0 12px}
+  h1{font-size:clamp(34px,7vw,60px);line-height:1.02;margin:0 0 12px;text-transform:uppercase;letter-spacing:-.5px}
+  h1 em{display:block;font-style:normal;color:var(--red2)}
+  .lead{color:var(--muted);max-width:36em;margin:0 0 22px;font-size:15px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:6px;
+       font-weight:600;font-size:14px;letter-spacing:.04em;border:1px solid transparent;transition:transform .2s}
+  .btn:active{transform:scale(.97)}
+  .btn.red{background:var(--red);color:#fff}
+  .btn.red:hover{background:var(--red2)}
+  .btn.ghost{border-color:var(--line);color:var(--cream)}
+  .btn.ghost:hover{border-color:var(--red2)}
+  .dots{position:absolute;left:18px;right:18px;bottom:16px;z-index:3;display:flex;gap:8px}
+  .dot{width:28px;height:3px;border:0;padding:0;background:rgba(242,232,223,.25);cursor:pointer;transition:.3s}
+  .dot.on{background:var(--red2);transform:scaleY(1.6)}
+
+  /* sections */
+  section{padding:40px 0}
+  .h2{font-size:clamp(22px,4.5vw,34px);margin:0 0 6px;text-transform:uppercase;letter-spacing:.02em}
+  .h2 span{color:var(--red2)}
+  .sub{color:var(--muted);margin:0 0 22px;font-size:14px}
+
+  /* advantages */
+  .advs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .adv{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+  .adv b{display:block;margin:0 0 6px;font-size:16px;color:var(--cream)}
+  .adv p{margin:0;color:var(--muted);font-size:13.5px}
+  .adv .ic{font-size:22px;margin-bottom:8px}
+
+  /* price */
+  .price{display:grid;grid-template-columns:1fr;gap:8px}
+  .row{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:baseline;
+       background:var(--card);border:1px solid var(--line);border-radius:8px;padding:13px 16px;transition:transform .2s}
+  .row:hover{transform:translateY(-2px);border-color:rgba(212,69,58,.5)}
+  .row strong{font-weight:600;font-size:15.5px}
+  .row em{font-style:normal;color:var(--red2);font-weight:700;font-size:16px;white-space:nowrap}
+  .price-note{color:var(--muted);font-size:12.5px;margin:12px 2px 0}
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+  .g{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);cursor:pointer;background:#000}
+  .g img{width:100%;height:220px;object-fit:cover;filter:grayscale(.1) brightness(.9);transition:transform 6s linear}
+  .g:hover img{transform:scale(1.08)}
+  .g span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;font-size:13px;
+          background:linear-gradient(180deg,transparent,rgba(10,6,6,.92))}
+
+  /* record form */
+  .record{background:var(--bg2)}
+  .formbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .formbox h3{margin:0 0 4px;font-size:23px}
+  .formbox .tip{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  label{font-size:12.5px;color:var(--muted);display:block;margin-bottom:4px}
+  input,select,textarea{width:100%;background:#171210;border:1px solid var(--line);border-radius:6px;
+      padding:11px 12px;color:var(--cream);font:inherit;font-size:14.5px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red2)}
+  textarea{min-height:70px;resize:vertical}
+  .full{grid-column:1/-1}
+  .formactions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .hint{color:var(--muted);font-size:12.5px;margin:10px 2px 0}
+
+  /* contacts */
+  .contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+  .cc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .cc b{display:block;color:var(--red2);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+  .cc p{margin:0;color:var(--cream);font-size:15px}
+  .cc small{color:var(--muted)}
+
+  footer{border-top:1px solid var(--line);padding:20px 0 30px;color:var(--muted);font-size:12.5px;text-align:center}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:rgba(8,5,5,.95);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .lb.on{display:flex}
+  .lb img{max-width:92vw;max-height:86vh;border-radius:8px}
+  .lb .x{position:absolute;top:16px;right:20px;font-size:30px;color:var(--cream);background:none;border:0;cursor:pointer}
+
+  .rv{opacity:0;transform:translateY(16px)}
+  .rv.shown{opacity:1;transform:none;transition:all .6s ease}
+
+  @media(max-width:560px){ .fgrid{grid-template-columns:1fr} .g img{height:170px} }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <div class="brand">ЭТО <i>БАЗА</i></div>
+  <div class="tel">Барбершоп · Н. Тагил · <b>+7 (922) 205-30-23</b></div>
+</header>
+
+<section class="hero" style="padding:0">
+  <div class="slides">
+    <div class="slide on"><img src="img/hero_cut.jpg" alt="Стрижка в барбершопе ЭТО БАЗА"></div>
+    <div class="slide"><img src="img/hero_razor.jpg" alt="Опасное бритьё в барбершопе ЭТО БАЗА"></div>
+    <div class="slide"><img src="img/hero_fade.jpg" alt="Стрижка fade — барбершоп ЭТО БАЗА"></div>
+  </div>
+  <div class="wrap in">
+    <p class="kicker">Барбершоп · ул. Карла Маркса, 44</p>
+    <h1>Нужна БАЗА? <em>Она есть у нас.</em></h1>
+    <p class="lead">Барбершоп, где всё по правильному. Ничего лишнего: стильная обстановка и расслабленная атмосфера. Стрижка, бритьё, уход — всё, что нужно для твоей уверенности.</p>
+    <div class="cta">
+      <a class="btn red" href="https://dikidi.ru/1966322" target="_blank" rel="noopener">Записаться онлайн</a>
+      <a class="btn ghost" href="tel:+79222053023">Позвонить</a>
+      <a class="btn ghost" href="https://vk.com/bbsh.baza" target="_blank" rel="noopener">Наша группа ВК</a>
+    </div>
+  </div>
+  <div class="dots">
+    <button class="dot on" data-i="0"></button>
+    <button class="dot" data-i="1"></button>
+    <button class="dot" data-i="2"></button>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <section>
+    <h2 class="h2">Почему <span>сюда возвращаются</span></h2>
+    <p class="sub">Три вещи, которые мы делаем «по правильному».</p>
+    <div class="advs">
+      <div class="adv rv"><div class="ic">✂️</div><b>Стрижка, бритьё, уход</b><p>Только мужские процедуры — без лишнего. Классика, fade, борода, камуфляж седины, королевское бритьё.</p></div>
+      <div class="adv rv"><div class="ic">🎯</div><b>Всё по правильному</b><p>Спокойная атмосфера, никакой суеты: один клиент — один мастер, без очереди на коленях у дивана.</p></div>
+      <div class="adv rv"><div class="ic">⚡</div><b>Запись в два клика</b><p>Онлайн-запись работает круглосуточно: выбираешь услугу и время — подтверждение сразу в мессенджер.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="h2">Услуги и <span>цены</span></h2>
+    <p class="sub">Актуальный прайс. Без скрытых допов — цена, которую видишь, есть цена, которую платишь.</p>
+    <div class="price">
+      <div class="row rv"><strong>Стрижка мужская</strong><em>1 500 ₽</em></div>
+      <div class="row rv"><strong>Комплекс (борода + голова)</strong><em>2 200 ₽</em></div>
+      <div class="row rv"><strong>Стрижка только бока (Fade)</strong><em>1 100 ₽</em></div>
+      <div class="row rv"><strong>Стрижка под машинку (одна насадка)</strong><em>600 ₽</em></div>
+      <div class="row rv"><strong>Оформление бороды и усов</strong><em>900 ₽</em></div>
+      <div class="row rv"><strong>Камуфляж седины</strong><em>900 ₽</em></div>
+      <div class="row rv"><strong>Королевское бритьё</strong><em>900 ₽</em></div>
+      <div class="row rv"><strong>Стрижка детская</strong><em>1 300 ₽</em></div>
+      <div class="row rv"><strong>Окантовка с подбриванием</strong><em>500 ₽</em></div>
+      <div class="row rv"><strong>Чёрная маска с распариванием</strong><em>300 ₽</em></div>
+      <div class="row rv"><strong>Удаление волос воском</strong><em>300 ₽</em></div>
+    </div>
+    <p class="price-note">Прайс обновлён 10.12.2026. Актуальные цены и длительность — на странице онлайн-записи.</p>
+  </section>
+
+  <section>
+    <h2 class="h2">Наши <span>работы</span></h2>
+    <p class="sub">Реальные фото из барбершопа: стрижки, бритьё, борода, уход.</p>
+    <div class="gallery">
+      <div class="g rv" data-src="img/work_fade.jpg"><img src="img/work_fade.jpg" alt="Стрижка fade"><span>Fade и борода</span></div>
+      <div class="g rv" data-src="img/work_shave.jpg"><img src="img/work_shave.jpg" alt="Королевское бритьё"><span>Королевское бритьё</span></div>
+      <div class="g rv" data-src="img/work_beard.jpg"><img src="img/work_beard.jpg" alt="Оформление бороды"><span>Оформление бороды</span></div>
+      <div class="g rv" data-src="img/work_mask.jpg"><img src="img/work_mask.jpg" alt="Чёрная маска"><span>Чёрная маска</span></div>
+      <div class="g rv" data-src="img/work_nape.jpg"><img src="img/work_nape.jpg" alt="Стрижка затылка"><span>Чистые линии</span></div>
+      <div class="g rv" data-src="img/work_kid.jpg"><img src="img/work_kid.jpg" alt="Детская стрижка"><span>Детская стрижка</span></div>
+    </div>
+  </section>
+
+  <section class="record">
+    <div class="formbox rv">
+      <h3>Записаться</h3>
+      <p class="tip">Заполни — и отправь заявку в WhatsApp барбершопа. Или сразу выбирай время на онлайн-записи.</p>
+      <div class="fgrid">
+        <div><label>Как к вам обращаться</label><input id="f-name" placeholder="Имя"></div>
+        <div><label>Телефон для связи</label><input id="f-phone" type="tel" placeholder="+7 ..."></div>
+        <div class="full"><label>Услуга</label>
+          <select id="f-service">
+            <option>Стрижка мужская</option>
+            <option>Комплекс (борода + голова)</option>
+            <option>Стрижка только бока (Fade)</option>
+            <option>Стрижка под машинку</option>
+            <option>Оформление бороды и усов</option>
+            <option>Камуфляж седины</option>
+            <option>Королевское бритьё</option>
+            <option>Стрижка детская</option>
+            <option>Окантовка с подбриванием</option>
+            <option>Чёрная маска с распариванием</option>
+            <option>Удаление волос воском</option>
+          </select>
+        </div>
+        <div><label>Удобная дата</label><input id="f-date" type="date"></div>
+        <div><label>Удобное время</label><input id="f-time" type="time"></div>
+        <div class="full"><label>Комментарий</label><textarea id="f-note" placeholder="Например: „хочу как на фото fade с бородой"></textarea></div>
+      </div>
+      <div class="formactions">
+        <a class="btn red" id="wa-send" href="#" target="_blank" rel="noopener">Отправить заявку в WhatsApp</a>
+        <a class="btn ghost" href="https://dikidi.ru/1966322" target="_blank" rel="noopener">Открыть онлайн-запись</a>
+        <a class="btn ghost" href="tel:+79222053023">Позвонить</a>
+      </div>
+      <p class="hint">Заявка уйдёт готовым текстом в WhatsApp: +7 (922) 205-30-23. Если удобнее — позвоните сами, мы на связи.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="h2">Как <span>найти</span></h2>
+    <div class="contacts">
+      <div class="cc rv"><b>Адрес</b><p>Нижний Тагил,<br>ул. Карла Маркса, 44</p></div>
+      <div class="cc rv"><b>Режим</b><p>Двери открыты ежедневно<br><small>точное время — при записи</small></p></div>
+      <div class="cc rv"><b>Телефон / запись</b><p>+7 (922) 205-30-23<br><small>онлайн: dikidi.ru/1966322</small></p></div>
+      <div class="cc rv"><b>Мы ВКонтакте</b><p><small>новости и анонсы:</small><br>vk.com/bbsh.baza</p></div>
+    </div>
+    <p class="sub" style="margin-top:14px"><a href="https://yandex.ru/maps/?text=Нижний Тагил, улица Карла Маркса, 44" target="_blank" rel="noopener" style="color:var(--red2)">Открыть адрес на карте →</a></p>
+  </section>
+
+</main>
+
+<footer>© Барбершоп «ЭТО БАЗА» · Нижний Тагил, ул. Карла Маркса, 44 · +7 (922) 205-30-23</footer>
+
+<div class="lb" id="lb"><button class="x" id="lb-x">×</button><img id="lb-img" src="" alt=""></div>
+
+<script>
+(function(){
+  // hero carousel
+  var slides = [].slice.call(document.querySelectorAll('.hero .slide'));
+  var dots = [].slice.call(document.querySelectorAll('.hero .dot'));
+  var cur = 0, timer;
+  function show(i){
+    slides.forEach(function(s,k){ s.classList.toggle('on', k===i); });
+    dots.forEach(function(d,k){ d.classList.toggle('on', k===i); });
+    cur = i;
+  }
+  dots.forEach(function(d){ d.addEventListener('click', function(){ show(+d.getAttribute('data-i')); }); });
+  function auto(){ timer = setInterval(function(){ show((cur+1)%slides.length); }, 4200); }
+  auto();
+  var hero = document.querySelector('.hero');
+  hero.addEventListener('mouseenter', function(){ clearInterval(timer); });
+  hero.addEventListener('mouseleave', auto);
+
+  // reveal on scroll
+  var items = [].slice.call(document.querySelectorAll('.rv'));
+  function chk(){
+    var h = window.innerHeight || document.documentElement.clientHeight;
+    items.forEach(function(el){ if(el.getBoundingClientRect().top < h - 60) el.classList.add('shown'); });
+  }
+  window.addEventListener('scroll', chk); chk();
+
+  // lightbox
+  var lb = document.getElementById('lb'), li = document.getElementById('lb-img');
+  [].slice.call(document.querySelectorAll('.g')).forEach(function(g){
+    g.addEventListener('click', function(){ li.src = g.getAttribute('data-src'); lb.classList.add('on'); });
+  });
+  document.getElementById('lb-x').addEventListener('click', function(){ lb.classList.remove('on'); });
+  lb.addEventListener('click', function(e){ if(e.target === lb) lb.classList.remove('on'); });
+
+  // WhatsApp prefill
+  var PHONE = '79222053023';
+  function build(){
+    var t = 'Здравствуйте! Хочу записаться в барбершоп «ЭТО БАЗА».';
+    var name = document.getElementById('f-name').value.trim();
+    var phone = document.getElementById('f-phone').value.trim();
+    var svc = document.getElementById('f-service').value;
+    var date = document.getElementById('f-date').value;
+    var time = document.getElementById('f-time').value;
+    var note = document.getElementById('f-note').value.trim();
+    if(name) t += '\nИмя: ' + name;
+    if(svc) t += '\nУслуга: ' + svc;
+    if(date) t += '\nДата: ' + date;
+    if(time) t += '\nВремя: ' + time;
+    if(phone) t += '\nТелефон: ' + phone;
+    if(note) t += '\nКомментарий: ' + note;
+    return t;
+  }
+  document.getElementById('wa-send').addEventListener('click', function(e){
+    e.preventDefault();
+    var text = build();
+    var url = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(text);
+    window.open(url, '_blank');
+  });
+})();
+</script>
+</body>
+</html>
