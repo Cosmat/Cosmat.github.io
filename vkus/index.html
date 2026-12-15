@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вкус Ташкента — кафе и доставка · шашлык, тандыр, наборы · Нижний Тагил</title>
+<meta name="description" content="Кафе «Вкус Ташкента» в Нижнем Тагиле: шашлыки и деликатесы из тандыра, мясные наборы от 1 700 ₽, доставка и самовывоз с Космонавтов, 24. Заказ в один тап.">
+<style>
+  :root{
+    --night:#171010;
+    --night2:#211616;
+    --paper:#f6efe3;
+    --gold:#c9a227;
+    --gold2:#e3b93f;
+    --red:#a0392b;
+    --green:#2e5b4a;
+    --line:rgba(246,239,227,.16);
+    --muted:#b7a494;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--night);color:var(--paper);
+       font-family:"Segoe UI",Arial,sans-serif;line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px}
+  .serif{font-family:Georgia,"Times New Roman",serif}
+
+  .top{display:flex;justify-content:space-between;align-items:center;gap:10px;
+       padding:14px 0;border-bottom:2px solid var(--gold);font-size:13px}
+  .top .brand{font-family:Georgia,serif;font-weight:700;font-size:19px;letter-spacing:.12em;color:var(--gold2)}
+  .top .tel b{color:var(--gold2)}
+
+  .hero{position:relative;overflow:hidden;background:var(--night2)}
+  .hero .slides{position:absolute;inset:0}
+  .hero .slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease,transform 8s linear}
+  .hero .slide.on{opacity:1;transform:scale(1.05)}
+  .hero .slide img{width:100%;height:100%;object-fit:cover;filter:brightness(.5) saturate(1.1)}
+  .hero:after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(23,16,16,.55),rgba(23,16,16,.92))}
+  .hero .in{position:relative;z-index:2;padding:84px 0 52px;text-align:center}
+  .hero .kicker{color:var(--gold2);letter-spacing:.28em;font-size:12px;text-transform:uppercase;margin:0 0 12px}
+  .hero h1{font-family:Georgia,serif;font-size:clamp(34px,7vw,58px);line-height:1.06;margin:0 0 14px}
+  .hero h1 em{display:block;font-style:italic;color:var(--gold2)}
+  .hero .lead{color:#e6d8c8;max-width:36em;margin:0 auto 22px;font-size:15px}
+  .hero .cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:6px;
+       font-weight:600;font-size:14px;border:1px solid transparent;transition:.2s;cursor:pointer}
+  .btn:active{transform:scale(.97)}
+  .btn.gold{background:var(--gold);color:#171010}
+  .btn.gold:hover{background:var(--gold2)}
+  .btn.red{background:var(--red);color:#fff}
+  .btn.ghost{border-color:rgba(246,239,227,.4);color:var(--paper)}
+  .btn.ghost:hover{border-color:var(--gold2)}
+  .btn.green{background:var(--green);color:#fff}
+  .dots{position:absolute;left:18px;right:18px;bottom:16px;z-index:3;display:flex;gap:8px;justify-content:center}
+  .dot{width:28px;height:3px;border:0;padding:0;background:rgba(246,239,227,.3);cursor:pointer}
+  .dot.on{background:var(--gold2)}
+
+  .strip{background:var(--gold);color:#171010;text-align:center;padding:10px 16px;font-size:13.5px;font-weight:600}
+  .promo{background:var(--night2);border-bottom:1px solid var(--line)}
+  .promo .in{display:flex;gap:16px;align-items:center;padding:16px 18px;max-width:880px;margin:0 auto}
+  .promo img{width:120px;height:120px;object-fit:cover;border-radius:10px;border:1px solid var(--line);flex:none}
+  .promo b{font-family:Georgia,serif;color:var(--gold2);font-size:19px;display:block}
+  .promo p{margin:4px 0 0;color:#e6d8c8;font-size:13.5px}
+
+  section{padding:40px 0}
+  .h2{font-family:Georgia,serif;font-size:clamp(24px,4.6vw,34px);margin:0 0 6px}
+  .h2 span{color:var(--gold2)}
+  .sub{color:var(--muted);margin:0 0 20px;font-size:14px}
+
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;-webkit-overflow-scrolling:touch}
+  .chip{flex:none;background:var(--night2);border:1px solid var(--line);border-radius:20px;
+        padding:8px 16px;font-size:13.5px;color:var(--paper);cursor:pointer;white-space:nowrap}
+  .chip:hover,.chip.on{border-color:var(--gold2);color:var(--gold2)}
+
+  .menu{display:grid;grid-template-columns:1fr;gap:10px}
+  .dish{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;
+        background:var(--night2);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .dish b{font-weight:600;font-size:15.5px}
+  .dish .w{color:var(--muted);font-size:12.5px}
+  .dish .p{color:var(--gold2);font-weight:700;font-size:16px;white-space:nowrap}
+  .qty{display:flex;align-items:center;gap:10px;justify-self:end}
+  .qty button{width:34px;height:34px;border-radius:8px;border:1px solid var(--gold2);background:none;
+              color:var(--gold2);font-size:19px;line-height:1;cursor:pointer}
+  .qty button:hover{background:var(--gold2);color:#171010}
+  .qty .n{min-width:20px;text-align:center;font-weight:700}
+  .qty .add{padding:8px 14px;font-weight:600;font-size:13.5px}
+
+  .sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+  .set{background:var(--night2);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .set .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .set b{font-family:Georgia,serif;font-size:18px}
+  .set .p{color:var(--gold2);font-weight:700;white-space:nowrap}
+  .set .wt{color:var(--muted);font-size:12.5px;margin:2px 0 8px}
+  .set ul{margin:0;padding-left:18px;color:#dccfbe;font-size:13px}
+  .set .row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+
+  .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .g{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);cursor:pointer}
+  .g img{width:100%;height:180px;object-fit:cover;transition:transform 6s linear}
+  .g:hover img{transform:scale(1.08)}
+  .g span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font-size:12.5px;
+          background:linear-gradient(180deg,transparent,rgba(23,16,16,.95))}
+
+  .order{background:var(--night2)}
+  .box{background:var(--night);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .box h3{font-family:Georgia,serif;margin:0 0 4px;font-size:24px}
+  .box .tip{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  label{font-size:12.5px;color:var(--muted);display:block;margin-bottom:4px}
+  input,select,textarea{width:100%;background:var(--night2);border:1px solid var(--line);border-radius:8px;
+      padding:11px 12px;color:var(--paper);font:inherit;font-size:14.5px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold2)}
+  textarea{min-height:60px;resize:vertical}
+  .full{grid-column:1/-1}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .hint{color:var(--muted);font-size:12.5px;margin:10px 2px 0}
+
+  .cartbar{position:sticky;bottom:0;z-index:40;background:var(--night);border-top:2px solid var(--gold);
+           padding:12px 18px;display:none;justify-content:space-between;align-items:center;gap:12px}
+  .cartbar.on{display:flex}
+  .cartbar b{font-size:15px}
+  .cartbar .sm{color:var(--muted);font-size:12.5px}
+
+  .contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .cc{background:var(--night2);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .cc b{display:block;color:var(--gold2);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+  .cc p{margin:0;font-size:15px}
+  .cc small{color:var(--muted)}
+
+  footer{border-top:1px solid var(--line);padding:20px 0 34px;color:var(--muted);font-size:12.5px;text-align:center}
+
+  .lb{position:fixed;inset:0;background:rgba(12,8,8,.96);display:none;align-items:center;justify-content:center;z-index:60;padding:20px}
+  .lb.on{display:flex}
+  .lb img{max-width:92vw;max-height:86vh;border-radius:8px}
+  .lb .x{position:absolute;top:16px;right:20px;font-size:30px;color:var(--paper);background:none;border:0;cursor:pointer}
+
+  .rv{opacity:0;transform:translateY(16px)}
+  .rv.shown{opacity:1;transform:none;transition:all .6s ease}
+  @media(max-width:560px){ .fgrid{grid-template-columns:1fr} .promo .in{flex-direction:column;text-align:center} }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <div class="brand">ВКУС ТАШКЕНТА</div>
+  <div class="tel">кафе · доставка · Н.Тагил, Космонавтов 24 · <b>+7 (961) 776-65-08</b></div>
+</header>
+
+<section class="hero" style="padding:0">
+  <div class="slides">
+    <div class="slide on"><img src="img/vk1.jpg" alt="Мясное ассорти на подносе"></div>
+    <div class="slide"><img src="img/vk2.jpg" alt="Шашлык и люля-кебаб на лепешке"></div>
+    <div class="slide"><img src="img/vk6.jpg" alt="Баранина на углях с гарниром"></div>
+  </div>
+  <div class="wrap in">
+    <p class="kicker">Космонавтов, 24 · готовим с 2011 года</p>
+    <h1>Шашлык с дымком <em>и восточное гостеприимство</em></h1>
+    <p class="lead">Вкуснейшие шашлыки и деликатесы из тандыра. Мясные наборы от 1 700 ₽ на любую компанию, доставка по Нижнему Тагилу и самовывоз.</p>
+    <div class="cta">
+      <a class="btn gold" id="to-order" href="#order">Собрать заказ</a>
+      <a class="btn ghost" href="tel:+79617766508">Позвонить</a>
+      <a class="btn ghost" href="https://vk.com/vkus_tashkenta_nt" target="_blank" rel="noopener">Мы ВКонтакте</a>
+    </div>
+  </div>
+  <div class="dots">
+    <button class="dot on" data-i="0"></button>
+    <button class="dot" data-i="1"></button>
+    <button class="dot" data-i="2"></button>
+  </div>
+</section>
+
+<div class="strip">Работаем ежедневно 10:00–21:00 · Доставка по городу и самовывоз · Заказ за 2 минуты</div>
+
+<div class="promo">
+  <div class="in">
+    <img src="img/vk7.jpg" alt="Акция: скидка 10% в день рождения">
+    <div>
+      <b>В день рождения — скидка 10% на всё меню</b>
+      <p>Празднуйте с нами: скажите администратору о дне рождения при заказе — и скидка 10% на всё меню ваша.</p>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section>
+    <h2 class="h2">Меню</h2>
+    <p class="sub">Блюда и цены — из официального меню кафе (Чиббис и товары группы ВК), декабрь 2026. Блюда на углях — до 21:00.</p>
+    <div class="chips" id="chips">
+      <button class="chip on" data-c="all">Всё меню</button>
+      <button class="chip" data-c="sets">Наборы</button>
+      <button class="chip" data-c="grill">Блюда на углях</button>
+      <button class="chip" data-c="hot">Вторые блюда и супы</button>
+      <button class="chip" data-c="side">Гарниры, салаты, самса</button>
+    </div>
+    <div class="sets" id="sets" style="margin-bottom:14px"></div>
+    <div class="menu" id="menu"></div>
+    <p class="sub" style="margin-top:14px">Если у вас аллергия или вы не едите что-то — напишите об этом в комментарии к заказу, подскажем состав.</p>
+  </section>
+
+  <section>
+    <h2 class="h2">Как <span>выглядит</span> наш стол</h2>
+    <p class="sub">Фотографии блюд и наборов кафе «Вкус Ташкента».</p>
+    <div class="gal">
+      <div class="g rv" data-src="img/vk1.jpg"><img src="img/vk1.jpg" alt="Мясное ассорти"><span>Мясное ассорти на подносе</span></div>
+      <div class="g rv" data-src="img/vk2.jpg"><img src="img/vk2.jpg" alt="Шашлык и люля"><span>Шашлык и люля-кебаб</span></div>
+      <div class="g rv" data-src="img/vk3.jpg"><img src="img/vk3.jpg" alt="Куриное ассорти"><span>Куриное ассорти</span></div>
+      <div class="g rv" data-src="img/vk4.jpg"><img src="img/vk4.jpg" alt="Микс на лепешке"><span>Набор на лепешке</span></div>
+      <div class="g rv" data-src="img/vk5.jpg"><img src="img/vk5.jpg" alt="Шашлык с грибами"><span>Шашлык с гарниром</span></div>
+      <div class="g rv" data-src="img/vk6.jpg"><img src="img/vk6.jpg" alt="Баранина на углях"><span>Баранина на углях</span></div>
+    </div>
+  </section>
+
+  <section class="order">
+    <div class="box rv">
+      <h3>Оформление заказа</h3>
+      <p class="tip">Соберите блюда кнопками «+», заполните поля — и отправьте заказ куда удобно: в Telegram кафе, сообщением в ВК, звонком или скопировав текст заявки.</p>
+      <div class="fgrid">
+        <div><label>Имя</label><input id="f-name" placeholder="Как к вам обращаться"></div>
+        <div><label>Телефон</label><input id="f-phone" type="tel" placeholder="+7 ..."></div>
+        <div class="full"><label>Способ</label>
+          <select id="f-mode">
+            <option>Доставка по адресу</option>
+            <option>Самовывоз (Космонавтов, 24)</option>
+          </select>
+        </div>
+        <div class="full" id="addr-wrap"><label>Адрес доставки</label><input id="f-addr" placeholder="Улица, дом, квартира"></div>
+        <div class="full"><label>Комментарий</label><textarea id="f-note" placeholder="Например: „набор Летний, соус побольше", „день рождения — скидка 10%""></textarea></div>
+      </div>
+      <div class="actions">
+        <a class="btn gold" id="tg-btn" href="#" target="_blank" rel="noopener">Отправить в Telegram</a>
+        <a class="btn green" href="https://vk.com/vkus_tashkenta_nt" target="_blank" rel="noopener">Написать в ВК</a>
+        <a class="btn red" href="tel:+79617766508">Позвонить</a>
+        <a class="btn ghost" id="copy-btn" href="#">Скопировать заявку</a>
+      </div>
+      <p class="hint">Заказ приходит прямо кафе: в Telegram или ВК одной кнопкой, без регистрации и приложений. Оплата — при получении.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="h2">Как <span>найти</span></h2>
+    <div class="contacts">
+      <div class="cc rv"><b>Адрес</b><p>Нижний Тагил,<br>улица Космонавтов, 24</p></div>
+      <div class="cc rv"><b>Часы</b><p>10:00 — 21:00<br><small>ежедневно</small></p></div>
+      <div class="cc rv"><b>Телефоны</b><p>+7 (961) 776-65-08<br><small>+7 (995) 130-25-44</small></p></div>
+      <div class="cc rv"><b>Заказ и новости</b><p><small>ВК:</small> vk.com/vkus_tashkenta_nt<br><small>Telegram:</small> @KafeVkustashkenta</p></div>
+    </div>
+    <p class="sub" style="margin-top:14px"><a href="https://2gis.ru/ntagil/firm/70000001042084427" target="_blank" rel="noopener" style="color:var(--gold2)">Мы на 2ГИС →</a> &nbsp;·&nbsp; <a href="https://yandex.ru/maps/org/vkus_tashkenta/167507077344/" target="_blank" rel="noopener" style="color:var(--gold2)">Мы на Яндекс.Картах →</a></p>
+  </section>
+
+</main>
+
+<footer>© Кафе «Вкус Ташкента» · Нижний Тагил, улица Космонавтов, 24 · +7 (961) 776-65-08 · восточное гостеприимство</footer>
+
+<div class="cartbar" id="cartbar">
+  <div><b id="cart-sum">Корзина пуста</b><br><span class="sm" id="cart-items"></span></div>
+  <a class="btn gold" href="#order">Оформить</a>
+</div>
+
+<div class="lb" id="lb"><button class="x" id="lb-x">×</button><img id="lb-img" src="" alt=""></div>
+
+<script>
+  var SETS = [
+    {name:"Набор Летний", w:"1 290 г · на 2 человека", price:1700, cat:"sets",
+     items:["Люля-кебаб из говядины (120 г)","Люля-кебаб из курицы (120 г)","Шашлык из филе курицы (150 г)","Крылышки куриные (220 г)","Картофель-фри (100 г)","Салат «Витаминный» (150 г)","Соус, лук (250 г)","Лепешка тандырная (180 г)"]},
+    {name:"Куриное ассорти", w:"2 350 г · на 4 человека", price:2500, cat:"sets",
+     items:["Шашлык из филе курицы (300 г)","Крылышки куриные (690 г)","Люля-кебаб из курицы (240 г)","Картофель запеченный (500 г)","Салат «Витаминный» (200 г)","Соус, лук (250 г)","Лепешка тандырная (180 г)","Лаваш (20 г)"]},
+    {name:"Семейный", w:"2 720 г · на 5 человек", price:3100, cat:"sets",
+     items:["Люля-кебаб из говядины (240 г)","Шашлык из говядины (150 г)","Шашлык из филе курицы (300 г)","Крылышки куриные (460 г)","Грибы на гриле (120 г)","Картофель запеченный (500 г)","Картофель-фри (100 г)","Овощи на гриле (170 г)"]},
+    {name:"Набор Победа", w:"1,6 кг", price:2200, cat:"sets"},
+    {name:"Набор Хит", w:"1,58 кг", price:2300, cat:"sets"},
+    {name:"Набор Z", w:"2,46 кг", price:2900, cat:"sets"},
+    {name:"Люля ассорти", w:"2,4 кг", price:2800, cat:"sets"},
+    {name:"Праздничный", w:"большой набор на компанию", price:7500, cat:"sets"},
+    {name:"Королевский", w:"9,5 кг", price:12500, cat:"sets"}
+  ];
+  var MENU = [
+    {name:"Люля-кебаб из говядины", w:"160 г", price:280, cat:"grill"},
+    {name:"Люля-кебаб из курицы", w:"160 г", price:270, cat:"grill"},
+    {name:"Шашлык куриный без косточки", w:"180 г", price:290, cat:"grill"},
+    {name:"Шашлык из говяжьей вырезки", w:"180 г", price:360, cat:"grill"},
+    {name:"Шашлык из мякоти баранины", w:"порция", price:380, cat:"grill"},
+    {name:"Куриные крылышки", w:"270 г", price:280, cat:"grill"},
+    {name:"Шампиньоны на мангале", w:"150 г", price:210, cat:"grill"},
+    {name:"Овощи на мангале", w:"200 г", price:210, cat:"grill"},
+    {name:"Казан-кебаб из говядины", w:"350 г", price:580, cat:"hot"},
+    {name:"Долма", w:"360 г", price:280, cat:"hot"},
+    {name:"Шурпа из баранины", w:"350 г", price:330, cat:"hot"},
+    {name:"Лагман", w:"360 г", price:300, cat:"hot"},
+    {name:"Мастава", w:"230 г", price:280, cat:"hot"},
+    {name:"Картофель запеченный", w:"порция", price:125, cat:"side"},
+    {name:"Картошка фри", w:"90 г", price:125, cat:"side"},
+    {name:"Салат «Витаминный»", w:"175 г", price:150, cat:"side"},
+    {name:"Салат «Греческий»", w:"175 г", price:150, cat:"side"},
+    {name:"Самса с курицей", w:"160 г", price:150, cat:"side"},
+    {name:"Самса с говядиной", w:"160 г", price:160, cat:"side"}
+  ];
+
+  var cart = {};
+  try { cart = JSON.parse(localStorage.getItem('vt_cart') || '{}'); } catch(e) { cart = {}; }
+  var $ = function(s){ return document.querySelector(s); };
+  var rub = function(n){ return n.toLocaleString('ru-RU') + ' ₽'; };
+
+  function renderSets(){
+    var host = $('#sets');
+    host.innerHTML = SETS.map(function(s, i){
+      var list = s.items ? '<ul>' + s.items.map(function(x){ return '<li>'+x+'</li>'; }).join('') + '</ul>' : '';
+      return '<div class="set rv" data-cat="sets">' +
+        '<div class="hd"><b>' + s.name + '</b><span class="p">' + rub(s.price) + '</span></div>' +
+        '<div class="wt">' + s.w + '</div>' + list +
+        '<div class="row"><span class="w"></span><div class="qty"><button data-add="'+i+'" data-cat="sets">+</button></div></div>' +
+      '</div>';
+    }).join('');
+  }
+  function renderMenu(cat){
+    var host = $('#menu');
+    var list = MENU.filter(function(d){ return cat==='all' || d.cat===cat; });
+    host.innerHTML = list.map(function(d, i){
+      var n = cart[d.name] || 0;
+      var q = n > 0
+        ? '<div class="qty"><button data-minus="'+encodeURIComponent(d.name)+'">−</button><span class="n">'+n+'</span><button data-plus="'+encodeURIComponent(d.name)+'">+</button></div>'
+        : '<div class="qty"><button class="add" data-add-name="'+encodeURIComponent(d.name)+'">В корзину</button></div>';
+      return '<div class="dish rv" data-cat="'+d.cat+'"><div><b>'+d.name+'</b><br><span class="w">'+d.w+'</span></div><div style="text-align:right"><div class="p">'+rub(d.price)+'</div>'+q+'</div></div>';
+    }).join('');
+    revealChk();
+  }
+  function addToCart(key, price, label){
+    cart[key] = (cart[key] || 0) + 1;
+    save(); updateBar();
+    renderSets(); renderMenu(currentCat);
+  }
+  function save(){ localStorage.setItem('vt_cart', JSON.stringify(cart)); }
+  function cartTotal(){
+    var t = 0, n = 0;
+    for (var k in cart){
+      var p = priceOf(k);
+      t += p * cart[k]; n += cart[k];
+    }
+    return {sum:t, count:n};
+  }
+  function priceOf(key){
+    var s = SETS.filter(function(x){ return x.name===key; })[0];
+    if (s) return s.price;
+    var m = MENU.filter(function(x){ return x.name===key; })[0];
+    return m ? m.price : 0;
+  }
+  function updateBar(){
+    var c = cartTotal();
+    var bar = $('#cartbar');
+    if (c.count > 0){
+      bar.classList.add('on');
+      $('#cart-sum').textContent = 'В корзине: ' + rub(c.sum);
+      $('#cart-items').textContent = c.count + ' поз. — ' + Object.keys(cart).map(function(k){ return k+' ×'+cart[k]; }).join(', ');
+    } else {
+      bar.classList.remove('on');
+    }
+  }
+
+  var currentCat = 'all';
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (t.dataset && t.dataset.addName){ addToCart(decodeURIComponent(t.dataset.addName)); }
+    if (t.dataset && t.dataset.plus){ var k = decodeURIComponent(t.dataset.plus); cart[k]++; save(); updateBar(); renderMenu(currentCat); }
+    if (t.dataset && t.dataset.minus){ var k2 = decodeURIComponent(t.dataset.minus); cart[k2]--; if(cart[k2]<=0) delete cart[k2]; save(); updateBar(); renderMenu(currentCat); }
+    if (t.dataset && t.dataset.add !== undefined && t.dataset.cat === 'sets'){
+      var s = SETS[+t.dataset.add]; addToCart(s.name, s.price);
+    }
+    if (t.classList && t.classList.contains('chip')){
+      document.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('on'); });
+      t.classList.add('on');
+      currentCat = t.dataset.c;
+      renderMenu(currentCat);
+      document.getElementById('menu').scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  });
+
+  function buildOrder(){
+    var lines = [];
+    for (var k in cart){ lines.push(k + ' × ' + cart[k] + ' — ' + rub(priceOf(k) * cart[k])); }
+    var c = cartTotal();
+    var txt = 'Заказ из кафе «Вкус Ташкента»\n';
+    txt += lines.length ? lines.join('\n') + '\n' : 'Корзина пуста\n';
+    txt += 'Итого: ' + rub(c.sum) + '\n';
+    var name = $('#f-name').value.trim();
+    var phone = $('#f-phone').value.trim();
+    var mode = $('#f-mode').value;
+    var addr = mode === 'Самовывоз (Космонавтов, 24)' ? 'Самовывоз, Космонавтов 24' : $('#f-addr').value.trim();
+    var note = $('#f-note').value.trim();
+    if (name) txt += 'Имя: ' + name + '\n';
+    if (phone) txt += 'Телефон: ' + phone + '\n';
+    txt += 'Способ: ' + mode + '\n';
+    if (addr) txt += 'Адрес: ' + addr + '\n';
+    if (note) txt += 'Комментарий: ' + note + '\n';
+    return txt;
+  }
+  $('#tg-btn').addEventListener('click', function(e){
+    e.preventDefault();
+    var url = 'https://t.me/KafeVkustashkenta?text=' + encodeURIComponent(buildOrder());
+    window.open(url, '_blank');
+  });
+  $('#f-mode').addEventListener('change', function(){
+    $('#addr-wrap').style.display = this.value.indexOf('Самовывоз') === 0 ? 'none' : 'block';
+  });
+  function copyText(t, btn, doneLabel){
+    var done = function(){ var old = btn.textContent; btn.textContent = doneLabel; setTimeout(function(){ btn.textContent = old; }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(done, function(){ fallbackCopy(t); done(); });
+    } else { fallbackCopy(t); done(); }
+  }
+  function fallbackCopy(t){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+  }
+  $('#copy-btn').addEventListener('click', function(e){
+    e.preventDefault();
+    copyText(buildOrder(), this, 'Скопировано ✓');
+  });
+
+  // hero carousel
+  var slides = [].slice.call(document.querySelectorAll('.hero .slide'));
+  var dots = [].slice.call(document.querySelectorAll('.hero .dot'));
+  var cur = 0, timer;
+  function show(i){ slides.forEach(function(s,k){ s.classList.toggle('on', k===i); }); dots.forEach(function(d,k){ d.classList.toggle('on', k===i); }); cur = i; }
+  dots.forEach(function(d){ d.addEventListener('click', function(){ show(+d.dataset.i); }); });
+  function auto(){ timer = setInterval(function(){ show((cur+1)%slides.length); }, 4200); }
+  auto();
+  var hero = document.querySelector('.hero');
+  hero.addEventListener('mouseenter', function(){ clearInterval(timer); });
+  hero.addEventListener('mouseleave', auto);
+
+  // reveal
+  var items = [].slice.call(document.querySelectorAll('.rv'));
+  function revealChk(){
+    var h = window.innerHeight || document.documentElement.clientHeight;
+    items.forEach(function(el){ if (el.getBoundingClientRect().top < h - 60) el.classList.add('shown'); });
+  }
+  window.addEventListener('scroll', revealChk);
+
+  // lightbox
+  var lb = $('#lb'), li = $('#lb-img');
+  [].slice.call(document.querySelectorAll('.g')).forEach(function(g){
+    g.addEventListener('click', function(){ li.src = g.dataset.src; lb.classList.add('on'); });
+  });
+  $('#lb-x').addEventListener('click', function(){ lb.classList.remove('on'); });
+  lb.addEventListener('click', function(e){ if (e.target === lb) lb.classList.remove('on'); });
+
+  renderSets(); renderMenu('all'); updateBar(); revealChk();
+</script>
+</body>
+</html>
