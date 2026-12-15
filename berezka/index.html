@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Столовая «Берёзка» — домашняя еда в Нижнем Тагиле · завтрак 99 ₽ · меню дня · блюда на казане</title>
+<meta name="description" content="Столовая «Берёзка», Островского 6/18: домашние блюда каждый день, комбо-завтрак 99 ₽, скидка 30% после 17:00, блюда на казане, банкеты и поминальные обеды на вынос. Доставка и самовывоз.">
+<style>
+  :root{
+    --cream:#f7f2e8;
+    --paper:#fffdf8;
+    --ink:#2b2418;
+    --red:#a03a2a;
+    --red2:#c14a35;
+    --green:#3c6b4f;
+    --gold:#c9a227;
+    --line:#e6dccb;
+    --muted:#7d7263;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);
+       font-family:"Segoe UI",Arial,sans-serif;line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:10px;
+       padding:14px 0;border-bottom:2px solid var(--red);font-size:13px;color:var(--ink)}
+  .top .brand{font-family:Georgia,serif;font-weight:700;font-size:19px;color:var(--red)}
+  .top b{color:var(--red)}
+
+  .hero{background:var(--paper)}
+  .hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:0;align-items:stretch}
+  .hero .in{padding:52px 26px 44px 0}
+  .hero .kicker{color:var(--green);letter-spacing:.24em;font-size:12px;text-transform:uppercase;margin:0 0 12px;font-weight:600}
+  .hero h1{font-family:Georgia,serif;font-size:clamp(32px,6vw,50px);line-height:1.08;margin:0 0 14px}
+  .hero h1 em{font-style:normal;color:var(--red)}
+  .hero .lead{color:#544a39;max-width:34em;margin:0 0 20px;font-size:15px}
+  .hero .cta{display:flex;flex-wrap:wrap;gap:10px}
+  .hero .photo img{width:100%;height:100%;object-fit:cover;min-height:320px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:8px;
+       font-weight:600;font-size:14px;cursor:pointer;border:1px solid transparent;transition:.2s}
+  .btn:active{transform:scale(.97)}
+  .btn.red{background:var(--red);color:#fff}
+  .btn.red:hover{background:var(--red2)}
+  .btn.ghost{border-color:var(--line);color:var(--ink)}
+  .btn.ghost:hover{border-color:var(--red)}
+  .btn.green{background:var(--green);color:#fff}
+
+  .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;
+          background:var(--cream);padding:22px 0 4px}
+  .off{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+  .off .big{font-family:Georgia,serif;font-size:26px;color:var(--red);line-height:1}
+  .off b{display:block;margin:6px 0 2px}
+  .off p{margin:0;color:var(--muted);font-size:13px}
+
+  section{padding:36px 0}
+  .h2{font-family:Georgia,serif;font-size:clamp(24px,4.6vw,34px);margin:0 0 6px}
+  .h2 span{color:var(--red)}
+  .sub{color:var(--muted);margin:0 0 20px;font-size:14px}
+
+  .cats{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;-webkit-overflow-scrolling:touch}
+  .cat{flex:none;background:var(--paper);border:1px solid var(--line);border-radius:20px;
+       padding:8px 16px;font-size:13.5px;cursor:pointer;white-space:nowrap;color:var(--ink)}
+  .cat:hover,.cat.on{border-color:var(--red);color:var(--red)}
+
+  .dishes{display:grid;grid-template-columns:1fr;gap:8px}
+  .dish{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;
+        background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:13px 14px}
+  .dish b{font-weight:600;font-size:15.5px}
+  .dish .d{color:var(--muted);font-size:12.5px}
+  .dish .ask{padding:8px 13px;font-size:13px}
+  .note{border-left:3px solid var(--gold);background:#fbf3dd;border-radius:6px;
+        padding:12px 14px;font-size:13.5px;color:#6a5a2e;margin-top:16px}
+
+  .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .g{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);cursor:pointer;background:var(--paper)}
+  .g img{width:100%;height:180px;object-fit:cover;transition:transform 6s linear}
+  .g:hover img{transform:scale(1.08)}
+
+  .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+  .cc{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .cc b{display:block;color:var(--red);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+  .cc p{margin:0;font-size:15px}
+  .cc small{color:var(--muted)}
+
+  .rv{opacity:0;transform:translateY(16px)}
+  .rv.shown{opacity:1;transform:none;transition:all .6s ease}
+  @media(max-width:560px){ .hero .grid{grid-template-columns:1fr} .hero .in{padding:40px 18px 26px} .hero .photo img{min-height:0;height:240px} }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <div class="brand">СТОЛОВАЯ «БЕРЁЗКА»</div>
+  <div class="t">домашняя еда · Н. Тагил, Островского 6/18 · <b>+7 950 192 62-19</b></div>
+</header>
+
+<section class="hero">
+  <div class="wrap grid">
+    <div class="in">
+      <p class="kicker">Островского 6/18 · 10:00 – 18:00</p>
+      <h1>Домашняя еда <em>с утра и до вечера</em></h1>
+      <p class="lead">Готовим самые популярные домашние блюда из продуктов местных производителей. Комбо-завтрак за 99 рублей, свежие салаты и супы, блюда на казане, десерты своего приготовления. Каждый день — новое меню.</p>
+      <div class="cta">
+        <a class="btn red" id="menu-btn" href="#menu">Меню дня</a>
+        <a class="btn green" href="https://vk.ru/stolovaya_berezka" target="_blank" rel="noopener">Мы ВКонтакте</a>
+        <a class="btn ghost" href="tel:+79501926219">Позвонить</a>
+      </div>
+    </div>
+    <div class="photo"><img src="img/vk2.jpg" alt="Комбо-завтрак 99 рублей"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="offers">
+    <div class="off"><div class="big">99 ₽</div><b>Комбо-завтрак</b><p>Сытный завтрак по фиксированной цене</p></div>
+    <div class="off"><div class="big">−30%</div><b>После 17:00</b><p>Скидка на линию раздачи вечером</p></div>
+    <div class="off"><div class="big">от 500 ₽</div><b>Поминальные обеды</b><p>Полный обед с доставкой и на вынос</p></div>
+    <div class="off"><div class="big">4,8</div><b>140 оценок</b><p>Оценки гостей на Яндекс.Картах</p></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="menu">
+    <h2 class="h2">Меню <span>дня</span></h2>
+    <p class="sub">Меню обновляется каждый день — на витрине всегда свежие салаты, ароматные супы и сытные горячие блюда. Цены — на раздаче и при заказе.</p>
+    <div class="cats" id="cats">
+      <button class="cat on" data-c="all">Всё меню</button>
+      <button class="cat" data-c="hot">Горячее</button>
+      <button class="cat" data-c="soup">Супы</button>
+      <button class="cat" data-c="salad">Салаты и закуски</button>
+      <button class="cat" data-c="kazan">Блюда на казане</button>
+      <button class="cat" data-c="sweet">Десерты</button>
+    </div>
+    <div class="dishes" id="dishes"></div>
+    <div class="note">Состав, порции и порядок заказа — по телефону или в группе ВКонтакте. Для мероприятий собираем банкетное меню на вынос.</div>
+  </section>
+
+  <section>
+    <h2 class="h2">Банкеты <span>на вынос</span></h2>
+    <p class="sub">Праздник без лишней суеты: вы забираете упакованный заказ и ставите свой стол. Салаты, закуски, рулеты, блюда на казане, нарезка — по-домашнему вкусно и красиво оформлено.</p>
+    <div class="gal">
+      <div class="g rv" data-src="img/vk5.jpg"><img src="img/vk5.jpg" alt="Нарезка рулетов на банкет"></div>
+      <div class="g rv" data-src="img/vk7.jpg"><img src="img/vk7.jpg" alt="Слоёные салаты оформлением"></div>
+      <div class="g rv" data-src="img/vk4.jpg"><img src="img/vk4.jpg" alt="Закуски из баклажанов"></div>
+      <div class="g rv" data-src="img/vk6.jpg"><img src="img/vk6.jpg" alt="Выпечка с сыром"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="h2">Как <span>найти</span></h2>
+    <div class="info">
+      <div class="cc rv"><b>Адрес</b><p>Нижний Тагил,<br>улица Островского, 6/18</p></div>
+      <div class="cc rv"><b>Часы</b><p>10:00 – 18:00<br><small>каждый день</small></p></div>
+      <div class="cc rv"><b>Телефон</b><p>+7 (950) 192 62-19<br><small>заказ и бронь</small></p></div>
+      <div class="cc rv"><b>Мы ВКонтакте</b><p>vk.ru/stolovaya_berezka<br><small>новости и меню дня</small></p></div>
+    </div>
+    <p class="sub" style="margin-top:14px">Оплата наличными и картой. Удобная парковка у входа.</p>
+  </section>
+
+</main>
+
+<footer style="border-top:1px solid var(--line);padding:20px 0 34px;color:var(--muted);font-size:12.5px;text-align:center">
+  © Столовая «Берёзка» · домашняя еда · Нижний Тагил, Островского 6/18 · +7 (950) 192 62-19
+</footer>
+
+<script>
+  var DISHES = [
+    {name:"Борщ домашний", cat:"soup"},
+    {name:"Суп дня", cat:"soup"},
+    {name:"Горячее на выбор", cat:"hot"},
+    {name:"Котлеты и гуляш", cat:"hot"},
+    {name:"Каша на завтрак", cat:"hot"},
+    {name:"Комбо-завтрак 99 ₽", cat:"hot"},
+    {name:"Салат из свежей капусты", cat:"salad"},
+    {name:"Салат «Витаминный»", cat:"salad"},
+    {name:"Рулеты из баклажанов", cat:"salad"},
+    {name:"Нарезка и закуски", cat:"salad"},
+    {name:"Кебаб на казане", cat:"kazan"},
+    {name:"Блюда на казане", cat:"kazan"},
+    {name:"Балиш", cat:"kazan"},
+    {name:"Десерты собственные", cat:"sweet"},
+    {name:"Выпечка дня", cat:"sweet"}
+  ];
+  var host = document.getElementById('dishes');
+  var items = [].slice.call(document.querySelectorAll('.rv'));
+  function revealChk(){
+    if (!items || !items.length) return;
+    var h = window.innerHeight || document.documentElement.clientHeight;
+    items.forEach(function(el){ if (el.getBoundingClientRect().top < h - 60) el.classList.add('shown'); });
+  }
+  function render(cat){
+    host.innerHTML = DISHES.filter(function(d){ return cat==='all'||d.cat===cat; })
+      .map(function(d){
+        return '<div class="dish rv" data-cat="'+d.cat+'"><div><b>'+d.name+'</b><br><span class="d">цена — на раздаче или при заказе</span></div>' +
+          '<a class="btn red ask" href="tel:+79501926219">Спросить</a></div>';
+      }).join('');
+    items = [].slice.call(document.querySelectorAll('.rv'));
+    revealChk();
+  }
+  render('all');
+  document.getElementById('cats').addEventListener('click', function(e){
+    if (e.target.classList && e.target.classList.contains('cat')){
+      document.querySelectorAll('.cat').forEach(function(c){ c.classList.remove('on'); });
+      e.target.classList.add('on');
+      render(e.target.dataset.c);
+    }
+  });
+
+  window.addEventListener('scroll', revealChk);
+  revealChk();
+</script>
+</body>
+</html>
