@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Чайхана «Ташкент» — узбекская кухня в Нижнем Тагиле · шаурма, шашлык, плов, лагман · доставка</title>
+<meta name="description" content="Чайхана «Ташкент», узбекская кухня: шаурма, шашлык на углях, плов, лагман, шурпа, самса, лепёшки. Две точки — Балакинская 2/1 и Циолковского 28а. Доставка и самовывоз, бизнес-ланчи.">
+<style>
+  :root{
+    --deep:#0d3b33;
+    --deep2:#0a2b25;
+    --paper:#f4efe6;
+    --gold:#c9a227;
+    --gold2:#e6c35c;
+    --terra:#b4552d;
+    --line:rgba(244,239,230,.16);
+    --muted:#9fb3ad;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--deep2);color:var(--paper);
+       font-family:"Segoe UI",Arial,sans-serif;line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px}
+  .serif{font-family:Georgia,"Times New Roman",serif}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:10px;
+       padding:14px 0;border-bottom:2px solid var(--gold);font-size:13px}
+  .top .brand{font-family:Georgia,serif;font-weight:700;font-size:19px;letter-spacing:.12em;color:var(--gold2)}
+  .top b{color:var(--gold2)}
+
+  .hero{position:relative;overflow:hidden;background:var(--deep2)}
+  .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+  .hero:after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(10,43,37,.55),rgba(10,43,37,.95))}
+  .hero .in{position:relative;z-index:2;padding:70px 0 46px;text-align:center}
+  .hero .kicker{color:var(--gold2);letter-spacing:.28em;font-size:12px;text-transform:uppercase;margin:0 0 12px}
+  .hero h1{font-family:Georgia,serif;font-size:clamp(34px,7vw,56px);line-height:1.08;margin:0 0 14px}
+  .hero h1 em{display:block;font-style:italic;color:var(--gold2)}
+  .hero .lead{color:#dfe9e5;max-width:38em;margin:0 auto 22px;font-size:15px}
+  .hero .cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:6px;
+       font-weight:600;font-size:14px;cursor:pointer;border:1px solid transparent;transition:.2s}
+  .btn:active{transform:scale(.97)}
+  .btn.gold{background:var(--gold);color:#0d3b33}
+  .btn.gold:hover{background:var(--gold2)}
+  .btn.terra{background:var(--terra);color:#fff}
+  .btn.ghost{border-color:rgba(244,239,230,.4);color:var(--paper)}
+  .btn.ghost:hover{border-color:var(--gold2)}
+  .btn.green{background:#229c6d;color:#fff}
+
+  .strip{background:var(--gold);color:#0d3b33;text-align:center;padding:10px 16px;font-size:13.5px;font-weight:600}
+
+  .badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:22px 0 0}
+  .badge{border:1px solid var(--line);border-radius:24px;padding:8px 16px;font-size:13px;color:#dfe9e5;background:rgba(13,59,51,.6)}
+  .badge b{color:var(--gold2)}
+
+  section{padding:40px 0}
+  .h2{font-family:Georgia,serif;font-size:clamp(24px,4.6vw,34px);margin:0 0 6px}
+  .h2 span{color:var(--gold2)}
+  .sub{color:var(--muted);margin:0 0 20px;font-size:14px}
+
+  .branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+  .br{background:var(--deep);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .br img{height:190px;width:100%;object-fit:cover}
+  .br .body{padding:16px}
+  .br b{font-family:Georgia,serif;font-size:19px;display:block}
+  .br p{margin:6px 0 0;color:#dfe9e5;font-size:14px}
+  .br .ph{margin-top:10px}
+
+  .cats{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;-webkit-overflow-scrolling:touch}
+  .cat{flex:none;background:var(--deep);border:1px solid var(--line);border-radius:20px;
+       padding:8px 16px;font-size:13.5px;cursor:pointer;white-space:nowrap;color:var(--paper)}
+  .cat:hover,.cat.on{border-color:var(--gold2);color:var(--gold2)}
+
+  .dishes{display:grid;grid-template-columns:1fr;gap:8px}
+  .dish{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;
+        background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:13px 14px}
+  .dish b{font-weight:600;font-size:15.5px}
+  .dish .d{color:var(--muted);font-size:12.5px}
+  .dish .qty{display:flex;align-items:center;gap:8px;justify-self:end}
+  .dish .add{padding:8px 13px;font-size:13px}
+  .note{border-left:3px solid var(--gold);background:rgba(201,162,39,.08);border-radius:6px;
+        padding:12px 14px;font-size:13.5px;color:#e7dfd2;margin-top:16px}
+
+  .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+  .cc{background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .cc b{display:block;color:var(--gold2);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+  .cc p{margin:0;font-size:15px}
+  .cc small{color:var(--muted)}
+
+  .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .wc{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .wc .n{font-family:Georgia,serif;color:var(--gold2);font-size:24px}
+  .wc b{display:block;margin:4px 0 6px}
+  .wc p{margin:0;color:#dfe9e5;font-size:13.5px}
+
+  footer{border-top:1px solid var(--line);padding:20px 0 34px;color:var(--muted);font-size:12.5px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <div class="brand">ЧАЙХАНА ТАШКЕНТ</div>
+  <div class="t">узбекская кухня · доставка · Н. Тагил · <b>+7 (909) 001-50-08</b></div>
+</header>
+
+<section class="hero" style="padding:0">
+  <img class="bg" src="img/t_facade.jpg" alt="Чайхана Ташкент, фасад">
+  <div class="wrap in">
+    <p class="kicker">Балакинская 2/1 · Циолковского 28а · с 8:00 до 21:00</p>
+    <h1>Узбекская кухня <em>с угольным дымком</em></h1>
+    <p class="lead">Шаурма и шашлык на живом огне, плов, лагман, шурпа, самса и горячие лепёшки из тандыра. Две точки, доставка и самовывоз, бизнес-ланчи.</p>
+    <div class="cta">
+      <a class="btn gold" id="order" href="#menu">Смотреть меню</a>
+      <a class="btn green" href="https://t.me/chaihana_Tashkent" target="_blank" rel="noopener">Заказать в Telegram</a>
+      <a class="btn terra" href="tel:+79090015008">Позвонить</a>
+    </div>
+  </div>
+</section>
+
+<div class="strip">Балакинская 2/1 · +7 (909) 001-50-08 — Циолковского 28а · +7 (965) 515-00-08 — Доставка и самовывоз</div>
+
+<section>
+  <div class="badges">
+    <span class="badge"><b>4,2</b> на Яндекс.Картах · 356 оценок</span>
+    <span class="badge">Средний чек <b>250–450 ₽</b></span>
+    <span class="badge">Бизнес-ланчи · Летняя веранда · Еда навынос</span>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <section>
+    <h2 class="h2">Две <span>точки</span> в городе</h2>
+    <div class="branches">
+      <div class="br">
+        <img src="img/t_facade.jpg" alt="Чайхана Ташкент на Балакинской">
+        <div class="body">
+          <b>Балакинская, 2/1</b>
+          <p>Тагилстроевский район — основная точка. Зал на 40 мест, доставка и еда навынос, бизнес-ланчи.</p>
+          <p class="ph"><a class="btn ghost" href="tel:+79090015008">+7 (909) 001-50-08</a></p>
+        </div>
+      </div>
+      <div class="br">
+        <div class="body" style="padding:34px 18px">
+          <b>Циолковского, 28а</b>
+          <p>Вторая точка. Заказ и доставка — через свой Telegram-канал и бота, или просто звонком.</p>
+          <p class="ph"><a class="btn ghost" href="tel:+79655150008">+7 (965) 515-00-08</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <h2 class="h2">Меню</h2>
+    <p class="sub">Полный перечень блюд чайханы — по данным справочников и карт. Конкретные цены уточняйте при заказе: консультант соберёт заказ и назовёт сумму.</p>
+    <div class="cats" id="cats">
+      <button class="cat on" data-c="all">Всё меню</button>
+      <button class="cat" data-c="fire">На огне</button>
+      <button class="cat" data-c="dough">Тесто</button>
+      <button class="cat" data-c="soup">Первое</button>
+      <button class="cat" data-c="other">Горячее и прочее</button>
+    </div>
+    <div class="dishes" id="dishes"></div>
+    <div class="note">Состав, размер порции и аллергены — подскажем по телефону или в Telegram. Бизнес-ланч и банкетные столы — по отдельному меню, бронируйте заранее.</div>
+  </section>
+
+  <section>
+    <h2 class="h2">Почему <span>возвращаются</span></h2>
+    <div class="why">
+      <div class="wc"><div class="n">4,2</div><b>356 оценок на картах</b><p>«Вкусно, быстро, не дорого» и «всегда свежая, вежливый персонал» — так чайхану описывают в отзывах.</p></div>
+      <div class="wc"><div class="n">2 точки</div><b>Балакинская и Циолковского</b><p>Ближе, чем кажется: одна — у Тагилстроя, вторая — в центре, обе с доставкой.</p></div>
+      <div class="wc"><div class="n">7:00+</div><b>Рано открываемся</b><p>С 8:00 утром — завтрак, кофе с собой и бизнес-ланч; до 21:00 ежедневно.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="h2">Как <span>заказать</span></h2>
+    <div class="contact">
+      <div class="cc"><b>Телефон 1</b><p>+7 (909) 001-50-08<br><small>Балакинская, 2/1</small></p></div>
+      <div class="cc"><b>Телефон 2</b><p>+7 (965) 515-00-08<br><small>Циолковского, 28а</small></p></div>
+      <div class="cc"><b>Telegram</b><p>@chaihana_Tashkent<br><small>бот доставки: @Chaihana_DeliveryBot</small></p></div>
+      <div class="cc"><b>Часы</b><p>08:00 – 21:00<br><small>ежедневно, без выходных</small></p></div>
+    </div>
+    <p class="sub" style="margin-top:14px">Доставка и самовывоз. Оплата — наличные, карта, QR-код.</p>
+  </section>
+
+</main>
+
+<footer>© Чайхана «Ташкент» · узбекская кухня · Нижний Тагил, Балакинская 2/1 и Циолковского 28а · +7 (909) 001-50-08</footer>
+
+<script>
+  var DISHES = [
+    {name:"Шаурма", cat:"fire"},
+    {name:"Шашлык на углях", cat:"fire"},
+    {name:"Люля-кебаб", cat:"fire"},
+    {name:"Куры-гриль", cat:"fire"},
+    {name:"Шашлык из овощей", cat:"fire"},
+    {name:"Самса", cat:"dough"},
+    {name:"Горячие лепёшки из тандыра", cat:"dough"},
+    {name:"Лаваш", cat:"dough"},
+    {name:"Лагман", cat:"soup"},
+    {name:"Шурпа", cat:"soup"},
+    {name:"Плов", cat:"other"},
+    {name:"Манты", cat:"other"},
+    {name:"Пельмени", cat:"other"},
+    {name:"Стейки", cat:"other"},
+    {name:"Салаты", cat:"other"},
+    {name:"Бизнес-ланч", cat:"other"},
+    {name:"Кофе с собой", cat:"other"}
+  ];
+  var host = document.getElementById('dishes');
+  function render(cat){
+    host.innerHTML = DISHES.filter(function(d){ return cat==='all'||d.cat===cat; })
+      .map(function(d){
+        return '<div class="dish" data-cat="'+d.cat+'"><div><b>'+d.name+'</b><br><span class="d">цена и состав — при заказе</span></div>' +
+          '<div class="qty"><a class="btn gold add" href="https://t.me/chaihana_Tashkent" target="_blank" rel="noopener">Заказать</a></div></div>';
+      }).join('');
+  }
+  render('all');
+  document.getElementById('cats').addEventListener('click', function(e){
+    if (e.target.classList && e.target.classList.contains('cat')){
+      document.querySelectorAll('.cat').forEach(function(c){ c.classList.remove('on'); });
+      e.target.classList.add('on');
+      render(e.target.dataset.c);
+    }
+  });
+</script>
+</body>
+</html>
