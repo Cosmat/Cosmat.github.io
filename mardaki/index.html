@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARDAKI — барбершоп на Мира, 28 · стрижка и бритьё · Нижний Тагил</title>
+<meta name="description" content="Барбершоп MARDAKI в Нижнем Тагиле: лучший барбершоп 2ГИС 2023, 2025, 2026. Стрижки, бритьё опасной бритвой, борода. Команда с 2 400+ отзывами. Запись онлайн.">
+<style>
+  :root{
+    --paper:#f4efe6;
+    --paper2:#ece4d8;
+    --ink:#1a1714;
+    --ink2:#3d3630;
+    --red:#8b1e1e;
+    --brass:#a8802e;
+    --muted:#7d7268;
+    --line:rgba(26,23,20,.16);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+       font-family:"Segoe UI",Arial,sans-serif;line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px}
+  .serif{font-family:Georgia,"Times New Roman",serif}
+
+  /* top */
+  .top{display:flex;justify-content:space-between;align-items:center;gap:10px;
+       padding:14px 0;border-bottom:2px solid var(--ink);font-size:13px}
+  .top .brand{font-family:Georgia,serif;font-weight:700;font-size:19px;letter-spacing:.16em}
+  .top .tel b{color:var(--red)}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:var(--ink)}
+  .hero .slides{position:absolute;inset:0}
+  .hero .slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease,transform 8s linear}
+  .hero .slide.on{opacity:1;transform:scale(1.06)}
+  .hero .slide img{width:100%;height:100%;object-fit:cover;filter:grayscale(.55) contrast(1.05) brightness(.66)}
+  .hero:after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(20,16,13,.45),rgba(20,16,13,.9))}
+  .hero .in{position:relative;z-index:2;padding:92px 0 58px;text-align:center}
+  .hero .kicker{color:var(--brass);letter-spacing:.3em;font-size:12px;text-transform:uppercase;margin:0 0 14px}
+  .hero h1{font-family:Georgia,serif;font-size:clamp(36px,7vw,62px);line-height:1.04;margin:0 0 14px;color:var(--paper)}
+  .hero h1 em{display:block;font-style:italic;color:var(--brass)}
+  .hero .lead{color:#d8cfc4;max-width:36em;margin:0 auto 24px;font-size:15px}
+  .hero .cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:4px;
+       font-weight:600;font-size:14px;letter-spacing:.03em;border:1px solid transparent;transition:.2s}
+  .btn:active{transform:scale(.97)}
+  .btn.red{background:var(--red);color:#fff}
+  .btn.red:hover{background:#6f1616}
+  .btn.gold{background:var(--brass);color:#1a1714}
+  .btn.ghost{border-color:rgba(244,239,230,.5);color:var(--paper)}
+  .btn.ghost:hover{border-color:var(--brass)}
+  .dots{position:absolute;left:18px;right:18px;bottom:18px;z-index:3;display:flex;gap:8px;justify-content:center}
+  .dot{width:28px;height:3px;border:0;padding:0;background:rgba(244,239,230,.3);cursor:pointer;transition:.3s}
+  .dot.on{background:var(--brass);transform:scaleY(1.6)}
+
+  /* awards strip */
+  .awards{background:var(--ink);color:var(--paper);text-align:center;padding:16px 0}
+  .awards b{font-family:Georgia,serif;color:var(--brass);letter-spacing:.1em;font-size:15px}
+  .awards span{color:#b8ada0;font-size:12.5px;display:block;margin-top:4px}
+
+  section{padding:44px 0}
+  .h2{font-family:Georgia,serif;font-size:clamp(24px,4.6vw,36px);margin:0 0 6px}
+  .h2 span{color:var(--red)}
+  .sub{color:var(--muted);margin:0 0 24px;font-size:14px}
+
+  /* team */
+  .team{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  .t{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--paper2)}
+  .t b{display:block;font-family:Georgia,serif;font-size:18px}
+  .t i{display:block;font-style:normal;color:var(--red);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:4px 0 8px}
+  .t p{margin:0;color:var(--ink2);font-size:13px}
+  .t .rev{margin-top:8px;font-size:13px;color:var(--brass);font-weight:600}
+
+  /* price */
+  .price{display:grid;grid-template-columns:1fr;gap:8px}
+  .row{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:baseline;
+       border-bottom:1px solid var(--line);padding:12px 4px;transition:.2s}
+  .row:hover{background:var(--paper2)}
+  .row strong{font-weight:600;font-size:15.5px}
+  .row em{font-style:normal;color:var(--red);font-weight:700;font-size:16px;white-space:nowrap}
+  .price-note{color:var(--muted);font-size:12.5px;margin:14px 2px 0}
+
+  /* hospitality */
+  .hosp{background:var(--ink);color:var(--paper)}
+  .hosp .h2{color:var(--paper)}
+  .hosp .h2 span{color:var(--brass)}
+  .hosp .sub{color:#b8ada0}
+  .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .feat{background:#221d19;border:1px solid rgba(244,239,230,.14);border-radius:10px;padding:16px}
+  .feat .ic{font-size:22px}
+  .feat b{display:block;margin:8px 0 4px;font-size:15px}
+  .feat p{margin:0;color:#b8ada0;font-size:13px}
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+  .g{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);cursor:pointer;background:var(--ink)}
+  .g img{width:100%;height:220px;object-fit:cover;filter:grayscale(.4) contrast(1.04);transition:transform 6s linear}
+  .g:hover img{transform:scale(1.08)}
+  .g span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;font-size:13px;color:var(--paper);
+          background:linear-gradient(180deg,transparent,rgba(20,16,13,.92))}
+
+  /* record */
+  .record{background:var(--paper2)}
+  .formbox{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .formbox h3{font-family:Georgia,serif;margin:0 0 4px;font-size:24px}
+  .formbox .tip{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  label{font-size:12.5px;color:var(--muted);display:block;margin-bottom:4px}
+  input,select,textarea{width:100%;background:#fff;border:1px solid var(--line);border-radius:6px;
+      padding:11px 12px;color:var(--ink);font:inherit;font-size:14.5px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brass)}
+  textarea{min-height:64px;resize:vertical}
+  .full{grid-column:1/-1}
+  .formactions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .btn.ink{background:var(--ink);color:var(--paper)}
+  .btn.ink:hover{background:#2a2521}
+  .hint{color:var(--muted);font-size:12.5px;margin:10px 2px 0}
+
+  /* contacts */
+  .contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .cc{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--paper2)}
+  .cc b{display:block;color:var(--red);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+  .cc p{margin:0;font-size:15px}
+  .cc small{color:var(--muted)}
+  .facade{margin-top:20px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .facade img{width:100%;height:280px;object-fit:cover}
+
+  footer{border-top:2px solid var(--ink);padding:20px 0 34px;color:var(--muted);font-size:12.5px;text-align:center}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:rgba(16,13,11,.96);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .lb.on{display:flex}
+  .lb img{max-width:92vw;max-height:86vh;border-radius:8px}
+  .lb .x{position:absolute;top:16px;right:20px;font-size:30px;color:var(--paper);background:none;border:0;cursor:pointer}
+
+  .rv{opacity:0;transform:translateY(16px)}
+  .rv.shown{opacity:1;transform:none;transition:all .6s ease}
+  @media(max-width:560px){ .fgrid{grid-template-columns:1fr} .g img{height:170px} }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <div class="brand">MARDAKI</div>
+  <div class="tel">Барбершоп · Н. Тагил, Мира 28 · <b>+7 (912) 665-28-84</b></div>
+</header>
+
+<section class="hero" style="padding:0">
+  <div class="slides">
+    <div class="slide on"><img src="img/hero_interior.jpg" alt="Интерьер барбершопа MARDAKI"></div>
+    <div class="slide"><img src="img/hero_work.jpg" alt="Барбер MARDAKI за работой"></div>
+    <div class="slide"><img src="img/hero_client.jpg" alt="Работа барбершопа MARDAKI"></div>
+  </div>
+  <div class="wrap in">
+    <p class="kicker">Барбершоп · проспект Мира, 28</p>
+    <h1>Стрижём и бреем <em>настоящих мужчин</em></h1>
+    <p class="lead">MARDAKI — лучший барбершоп Нижнего Тагила по версии 2ГИС три года подряд. Шесть барберов, 2 400+ отзывов, опасная бритва, борода и уход — в атмосфере, где на входе предлагают кофе.</p>
+    <div class="cta">
+      <a class="btn red" href="https://n823763.yclients.com/" target="_blank" rel="noopener">Записаться онлайн</a>
+      <a class="btn ghost" href="tel:+79126652884">Позвонить</a>
+      <a class="btn ghost" href="https://mardaki.2gis.biz/" target="_blank" rel="noopener">Запись через 2ГИС</a>
+    </div>
+  </div>
+  <div class="dots">
+    <button class="dot on" data-i="0"></button>
+    <button class="dot" data-i="1"></button>
+    <button class="dot" data-i="2"></button>
+  </div>
+</section>
+
+<div class="awards">
+  <b>ЛУЧШИЙ БАРБЕРШОП 2ГИС · 2023 · 2025 · 2026</b>
+  <span>Рейтинг 5,0 · 116 оценок на Яндекс.Картах · 49 отзывов · 186 оценок на 2ГИС</span>
+</div>
+
+<main class="wrap">
+
+  <section>
+    <h2 class="h2">Команда, <span>которую хвалят</span></h2>
+    <p class="sub">Шесть барберов — от шефа Barber со 1 278 отзывами до молодых топ-барберов. Отзывы клиентов — из их же системы записи YCLIENTS.</p>
+    <div class="team">
+      <div class="t rv"><b>Альберт</b><i>Шеф-барбер, основатель</i><p>Стрижка, опасное бритьё, моделирование бороды. К нему семьями ходят годами и зовут «лучшим барбером» в отзывах.</p><p class="rev">1 278 отзывов</p></div>
+      <div class="t rv"><b>Решад</b><i>Барбер</i><p>Курсы повышения квалификации, современные тенденции, подбор стрижки под стиль жизни и форму головы.</p><p class="rev">529 отзывов</p></div>
+      <div class="t rv"><b>Анар</b><i>Топ-барбер</i><p>Мужская стрижка и оформление бороды с акцентом на уверенность и стиль.</p><p class="rev">318 отзывов</p></div>
+      <div class="t rv"><b>Алексей</b><i>Топ-барбер</i><p>Подбор стрижки и формы бороды с учётом типа лица, структуры волос и внешности.</p><p class="rev">238 отзывов</p></div>
+      <div class="t rv"><b>Екатерина</b><i>Топ-барбер LADY</i><p>Мужские стрижки, укладки и уход за бородой. Работает только с мужчинами — стилист и собеседник в одном.</p><p class="rev">85 отзывов</p></div>
+      <div class="t rv"><b>Валерия</b><i>Топ-барбер LADY</i><p>Подбор стрижки, формы бороды и усов с учётом индивидуальных особенностей внешности.</p><p class="rev">21 отзыв</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="h2">Услуги и <span>цены</span></h2>
+    <p class="sub">Цены — из 2ГИС и Яндекс.Карт, актуальные на декабрь 2026. Финальная стоимость услуги — по мастеру, при записи.</p>
+    <div class="price">
+      <div class="row rv"><strong>Мужская стрижка</strong><em>от 1 000 ₽</em></div>
+      <div class="row rv"><strong>Стрижка только бока / фейд</strong><em>от 1 000 ₽</em></div>
+      <div class="row rv"><strong>Под насадки</strong><em>от 800 ₽</em></div>
+      <div class="row rv"><strong>Стрижка + оформление бороды</strong><em>от 2 000 ₽</em></div>
+      <div class="row rv"><strong>Фейд + оформление бороды</strong><em>от 2 000 ₽</em></div>
+      <div class="row rv"><strong>«Отец + сын»</strong><em>от 2 000 ₽</em></div>
+      <div class="row rv"><strong>«Друг + друг»</strong><em>от 2 300 ₽</em></div>
+      <div class="row rv"><strong>Детская стрижка (до 10 лет)</strong><em>от 1 300 ₽</em></div>
+      <div class="row rv"><strong>Комплексный уход за кожей лица и головы</strong><em>2 000 ₽</em></div>
+      <div class="row rv"><strong>Пилинг для кожи головы</strong><em>400 ₽</em></div>
+      <div class="row rv"><strong>Стрижка + борода + комплексный уход</strong><em>4 000 ₽</em></div>
+    </div>
+    <p class="price-note">Также в продаже — профессиональные средства для укладки и ухода (ESTEL ALPHA HOMME, BOY'S TOYS GROOMING).</p>
+  </section>
+
+  <section class="hosp">
+    <h2 class="h2">Почему <span>возвращаются</span></h2>
+    <p class="sub">Это не наши слова — это то, что пишут в их отзывах на Яндексе и 2ГИС.</p>
+    <div class="feats">
+      <div class="feat rv"><div class="ic">☕</div><b>Кофе, чай и виски</b><p>«На входе встретит улыбчивая девушка. Предложат чай, кофе и виски!» — отзыв клиента.</p></div>
+      <div class="feat rv"><div class="ic">👨‍👦</div><b>Семейная атмосфера</b><p>«Уютная, семейная обстановка». Сыновья стригутся у Альберта годами — «ходим к нему уже не первый год».</p></div>
+      <div class="feat rv"><div class="ic">🅿️</div><b>Парковка и Wi-Fi</b><p>Удобно приехать на машине и не спешить: Wi-Fi для клиентов, можно посидеть после стрижки.</p></div>
+      <div class="feat rv"><div class="ic">🎁</div><b>Подарочные сертификаты</b><p>Стрижку в MARDAKI дарят — на день рождения, мужской праздник, «вместо носков».</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="h2">Работы и <span>атмосфера</span></h2>
+    <p class="sub">Настоящие фото барбершопа — интерьер, процесс и результат; средства ухода, которые продаются здесь же.</p>
+    <div class="gallery">
+      <div class="g rv" data-src="img/hero_work.jpg"><img src="img/hero_work.jpg" alt="Барбер за работой"><span>Работа в кресле</span></div>
+      <div class="g rv" data-src="img/hero_client.jpg"><img src="img/hero_client.jpg" alt="Стрижка и борода"><span>Стрижка + борода</span></div>
+      <div class="g rv" data-src="img/hero_interior.jpg"><img src="img/hero_interior.jpg" alt="Интерьер"><span>Интерьер зала</span></div>
+      <div class="g rv" data-src="img/logo_bw.jpg"><img src="img/logo_bw.jpg" alt="Логотип MARDAKI"><span>Фирменный стиль</span></div>
+      <div class="g rv" data-src="img/goods_clay.jpg"><img src="img/goods_clay.jpg" alt="Глина для укладки"><span>Средства для укладки</span></div>
+      <div class="g rv" data-src="img/goods_royal.jpg"><img src="img/goods_royal.jpg" alt="Наборы для ухода"><span>Наборы и уход</span></div>
+    </div>
+  </section>
+
+  <section class="record">
+    <div class="formbox rv">
+      <h3>Записаться</h3>
+      <p class="tip">Заполни — и позвони одним нажатием, отправь заявку в группу ВК или выбирай время напрямую в онлайн-записи.</p>
+      <div class="fgrid">
+        <div><label>Имя</label><input id="f-name" placeholder="Как к вам обращаться"></div>
+        <div><label>Телефон</label><input id="f-phone" type="tel" placeholder="+7 ..."></div>
+        <div class="full"><label>Услуга</label>
+          <select id="f-service">
+            <option>Мужская стрижка</option>
+            <option>Стрижка только бока / фейд</option>
+            <option>Под насадки</option>
+            <option>Стрижка + оформление бороды</option>
+            <option>Детская стрижка</option>
+            <option>Комплексный уход / пилинг головы</option>
+            <option>Консультация по уходу</option>
+          </select>
+        </div>
+        <div><label>Мастер</label>
+          <select id="f-master">
+            <option>Любой</option>
+            <option>Альберт</option>
+            <option>Решад</option>
+            <option>Анар</option>
+            <option>Алексей</option>
+            <option>Екатерина</option>
+            <option>Валерия</option>
+          </select>
+        </div>
+        <div><label>Дата</label><input id="f-date" type="date"></div>
+        <div><label>Время</label><input id="f-time" type="time"></div>
+        <div class="full"><label>Комментарий</label><textarea id="f-note" placeholder="Например: „хочу фейд, как на фото""></textarea></div>
+      </div>
+      <div class="formactions">
+        <a class="btn red" id="call-btn" href="tel:+79126652884">Позвонить</a>
+        <a class="btn ink" href="https://n823763.yclients.com/" target="_blank" rel="noopener">Онлайн-запись YCLIENTS</a>
+        <a class="btn gold" href="https://vk.com/mardakibarber" target="_blank" rel="noopener">Написать в ВК</a>
+        <a class="btn ghost" id="copy-btn" href="#" style="border-color:var(--line);color:var(--ink)">Скопировать заявку</a>
+      </div>
+      <p class="hint">Заявка собирается из полей выше — кнопка «Скопировать заявку» кладёт её в буфер, останется вставить в сообщение или прочитать по телефону.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="h2">Как <span>найти</span></h2>
+    <div class="contacts">
+      <div class="cc rv"><b>Адрес</b><p>Нижний Тагил,<br>проспект Мира, 28</p></div>
+      <div class="cc rv"><b>Часы</b><p>10:00 — 21:00<br><small>ежедневно</small></p></div>
+      <div class="cc rv"><b>Телефон / запись</b><p>+7 (912) 665-28-84<br><small>n823763.yclients.com · mardaki.2gis.biz</small></p></div>
+      <div class="cc rv"><b>Мы ВКонтакте</b><p><small>новости и вакансии:</small><br>vk.com/mardakibarber</p></div>
+    </div>
+    <div class="facade rv"><img src="img/facade.jpg" alt="Вход в барбершоп MARDAKI, проспект Мира, 28"></div>
+    <p class="sub" style="margin-top:14px"><a href="https://yandex.ru/maps/?text=Нижний Тагил, проспект Мира, 28" target="_blank" rel="noopener" style="color:var(--red)">Открыть адрес на карте →</a></p>
+  </section>
+
+</main>
+
+<footer>© Барбершоп MARDAKI · Нижний Тагил, проспект Мира, 28 · +7 (912) 665-28-84</footer>
+
+<div class="lb" id="lb"><button class="x" id="lb-x">×</button><img id="lb-img" src="" alt=""></div>
+
+<script>
+(function(){
+  // hero carousel
+  var slides = [].slice.call(document.querySelectorAll('.hero .slide'));
+  var dots = [].slice.call(document.querySelectorAll('.hero .dot'));
+  var cur = 0, timer;
+  function show(i){
+    slides.forEach(function(s,k){ s.classList.toggle('on', k===i); });
+    dots.forEach(function(d,k){ d.classList.toggle('on', k===i); });
+    cur = i;
+  }
+  dots.forEach(function(d){ d.addEventListener('click', function(){ show(+d.getAttribute('data-i')); }); });
+  function auto(){ timer = setInterval(function(){ show((cur+1)%slides.length); }, 4200); }
+  auto();
+  var hero = document.querySelector('.hero');
+  hero.addEventListener('mouseenter', function(){ clearInterval(timer); });
+  hero.addEventListener('mouseleave', auto);
+
+  // reveal
+  var items = [].slice.call(document.querySelectorAll('.rv'));
+  function chk(){
+    var h = window.innerHeight || document.documentElement.clientHeight;
+    items.forEach(function(el){ if(el.getBoundingClientRect().top < h - 60) el.classList.add('shown'); });
+  }
+  window.addEventListener('scroll', chk); chk();
+
+  // lightbox
+  var lb = document.getElementById('lb'), li = document.getElementById('lb-img');
+  [].slice.call(document.querySelectorAll('.g')).forEach(function(g){
+    g.addEventListener('click', function(){ li.src = g.getAttribute('data-src'); lb.classList.add('on'); });
+  });
+  document.getElementById('lb-x').addEventListener('click', function(){ lb.classList.remove('on'); });
+  lb.addEventListener('click', function(e){ if(e.target === lb) lb.classList.remove('on'); });
+
+  // request text builder
+  function build(){
+    var t = 'Здравствуйте! Хочу записаться в барбершоп MARDAKI.';
+    var name = document.getElementById('f-name').value.trim();
+    var phone = document.getElementById('f-phone').value.trim();
+    var svc = document.getElementById('f-service').value;
+    var master = document.getElementById('f-master').value;
+    var date = document.getElementById('f-date').value;
+    var time = document.getElementById('f-time').value;
+    var note = document.getElementById('f-note').value.trim();
+    if(name) t += '\nИмя: ' + name;
+    if(svc) t += '\nУслуга: ' + svc;
+    if(master && master !== 'Любой') t += '\nМастер: ' + master;
+    if(date) t += '\nДата: ' + date;
+    if(time) t += '\nВремя: ' + time;
+    if(phone) t += '\nТелефон: ' + phone;
+    if(note) t += '\nКомментарий: ' + note;
+    return t;
+  }
+  document.getElementById('copy-btn').addEventListener('click', function(e){
+    e.preventDefault();
+    var text = build();
+    var done = function(){ var b=document.getElementById('copy-btn'); var old=b.innerText;
+      b.innerText='Скопировано ✓'; setTimeout(function(){ b.innerText=old; }, 2000); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  });
+  function fallbackCopy(t){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+  }
+  // call button is a plain tel: link (no handler needed)
+})();
+</script>
+</body>
+</html>
