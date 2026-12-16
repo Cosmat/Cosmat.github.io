@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Букинист · Lounge Coffee — завтраки с 8:00, кофе и меню | Ленина 42, Нижний Тагил</title>
+<meta name="description" content="Кафе «Букинист» — завтраки целый день, кофе, чай, вафли, паста и ремесленный хлеб. Ленина, 42, Нижний Тагил. Завтраки с 8:00 до 12:00.">
+<style>
+:root{
+  --ink:#0f1f16; --deep:#132a1e; --green:#1c3a29; --cream:#f6f1e7; --paper:#fbf8f1;
+  --gold:#c9a227; --copper:#b87333; --line:#e2d7c3; --muted:#5c6b60; --dark:#0b1710;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:Georgia,'Times New Roman',serif}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--cream);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:url('img/vk7.jpg') center/cover no-repeat;filter:brightness(.42) saturate(.9)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,23,16,.25) 0%,rgba(11,23,16,.55) 70%,var(--paper) 100%)}
+.hero-in{position:relative;z-index:2;padding:110px 20px 60px;max-width:820px}
+.logo-mark{font-family:Georgia,serif;font-size:clamp(56px,11vw,96px);letter-spacing:.02em;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.logo-mark span{display:block;font-size:clamp(13px,2.4vw,17px);letter-spacing:.55em;text-transform:uppercase;color:var(--gold);margin-top:10px;font-family:Inter,sans-serif;font-weight:600}
+.hero-sub{margin-top:26px;font-size:clamp(15px,2.4vw,19px);color:#e9e2d2}
+.hero-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}
+.chip{background:rgba(246,241,231,.12);border:1px solid rgba(246,241,231,.35);backdrop-filter:blur(6px);color:#f3eee2;padding:9px 16px;border-radius:999px;font-size:13.5px;font-weight:500}
+.chip b{color:var(--gold);font-weight:700}
+.status{margin-top:34px;display:inline-flex;align-items:center;gap:10px;background:var(--green);color:var(--cream);border:1px solid rgba(201,162,39,.5);padding:12px 22px;border-radius:14px;font-size:15px;font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;background:#7bc496;box-shadow:0 0 0 4px rgba(123,196,150,.25)}
+.dot.shut{background:#c98b7b;box-shadow:0 0 0 4px rgba(201,139,123,.2)}
+.hero-cta{margin-top:36px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 28px;border-radius:12px;font-size:15px;font-weight:600;transition:.2s;border:1px solid transparent}
+.btn-gold{background:var(--gold);color:#171207}
+.btn-gold:hover{background:#dcb63a}
+.btn-ghost{border-color:rgba(246,241,231,.5);color:var(--cream)}
+.btn-ghost:hover{background:rgba(246,241,231,.12)}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:#cbbf9f;font-size:12px;letter-spacing:.25em;text-transform:uppercase}
+/* ---------- SECTIONS ---------- */
+section{padding:76px 0}
+.sec-head{max-width:640px;margin-bottom:38px}
+.kicker{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--copper);font-weight:700;margin-bottom:12px}
+h2{font-size:clamp(28px,4.6vw,40px);line-height:1.15}
+.sec-head p{margin-top:14px;color:var(--muted);font-size:16px}
+/* ---------- PILLARS ---------- */
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.pillar{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px;box-shadow:0 10px 30px rgba(19,42,30,.05)}
+.pillar .ic{font-size:26px}
+.pillar h3{margin:14px 0 8px;font-size:19px}
+.pillar p{color:var(--muted);font-size:14.5px}
+/* ---------- MENU ---------- */
+#menu{background:var(--cream)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 30px}
+.fchip{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;transition:.15s}
+.fchip:hover{border-color:var(--copper)}
+.fchip.on{background:var(--deep);color:var(--cream);border-color:var(--deep)}
+.cat{margin-bottom:44px}
+.cat-title{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.cat-title h3{font-size:24px;white-space:nowrap}
+.cat-title .rule{flex:1;height:1px;background:var(--line)}
+.cat-title .note{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.dish{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;transition:.15s}
+.dish:hover{border-color:var(--copper);transform:translateY(-1px);box-shadow:0 8px 22px rgba(19,42,30,.07)}
+.dish-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.dish-name{font-weight:650;font-size:15.5px}
+.dish-price{font-family:Georgia,serif;font-weight:700;font-size:16px;color:var(--deep);white-space:nowrap}
+.dish-price small{font-size:12px;color:var(--muted);font-weight:500;font-family:Inter}
+.dish-meta{font-size:12.5px;color:var(--copper);font-weight:600}
+.dish-desc{font-size:13px;color:var(--muted)}
+.dish.hidden{display:none}
+/* ---------- SPLIT (concept) ---------- */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.split img{border-radius:20px;box-shadow:0 20px 50px rgba(11,23,16,.18);width:100%;height:420px;object-fit:cover}
+.split .txt h2{margin-bottom:18px}
+.split .txt p{color:var(--muted);margin-bottom:14px;font-size:15.5px}
+.mini-list{list-style:none;margin-top:18px}
+.mini-list li{padding:10px 0 10px 30px;position:relative;border-bottom:1px dashed var(--line);font-size:14.5px}
+.mini-list li::before{content:"✦";position:absolute;left:2px;color:var(--gold)}
+/* ---------- GALLERY ---------- */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gal a{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:1}
+.gal img{width:100%;height:100%;object-fit:cover;transition:.35s}
+.gal a:hover img{transform:scale(1.05)}
+.gal a::after{content:attr(data-cap);position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent,rgba(11,23,16,.8));color:#fff;font-size:11.5px;padding:26px 12px 10px;opacity:0;transition:.25s}
+.gal a:hover::after{opacity:1}
+@media(max-width:760px){.gal{grid-template-columns:repeat(2,1fr)}}
+/* ---------- CONTACT ---------- */
+#contact{background:var(--deep);color:var(--cream)}
+#contact .kicker{color:var(--gold)}
+#contact h2{color:#fff}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:36px}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
+.c-block{background:rgba(246,241,231,.06);border:1px solid rgba(246,241,231,.14);border-radius:18px;padding:28px}
+.c-row{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid rgba(246,241,231,.12);font-size:15px}
+.c-row:last-child{border-bottom:none}
+.c-row .lab{color:#a9b8ac;min-width:120px}
+.c-row .val{font-weight:600}
+.c-row .val a{color:var(--gold)}
+.big-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--gold);color:#171207;padding:16px;border-radius:12px;font-weight:700;font-size:15.5px;margin-top:8px;transition:.2s}
+.big-btn:hover{background:#dcb63a}
+.big-btn.alt{background:transparent;border:1px solid rgba(246,241,231,.4);color:var(--cream)}
+.big-btn.alt:hover{background:rgba(246,241,231,.1)}
+.map{margin-top:26px;border-radius:16px;overflow:hidden;border:1px solid rgba(246,241,231,.15);height:280px}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(.4)}
+/* ---------- FOOTER ---------- */
+footer{background:var(--dark);color:#8b9a8f;padding:34px 0;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#c9bfa8}
+/* ---------- REVEAL ---------- */
+.rv{opacity:0;transform:translateY(18px);transition:.6s ease}
+.rv.shown{opacity:1;transform:none}
+@media(max-width:640px){section{padding:56px 0}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-in">
+    <div class="logo-mark">Букинист<span>Lounge&nbsp;Coffee</span></div>
+    <p class="hero-sub">Завтраки целый день · Кофе и чай · Вафли, паста, ремесленный хлеб<br>Нижний Тагил, проспект Ленина, 42</p>
+    <div class="hero-chips">
+      <span class="chip">Завтраки с <b>8:00</b> до <b>12:00</b></span>
+      <span class="chip">Рейтинг <b>4,8</b> на 2ГИС · 260 оценок</span>
+      <span class="chip">Обновлённое меню</span>
+      <span class="chip">Своя пекарня и сиропы</span>
+    </div>
+    <div class="status"><span class="dot" id="dot"></span><span id="statusTxt">Открыто — ждём в гости</span></div>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="tel:+79000464679">☎ +7 (900) 046-46-79</a>
+      <a class="btn btn-ghost" href="#menu">Смотреть меню</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Листайте вниз</div>
+</header>
+
+<!-- PILLARS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Почему возвращаются</div>
+      <h2>Место, где завтракают с книгой и кофе</h2>
+      <p>Кафе «Букинист» — лаунж-кофейня в центре Нижнего Тагила: уютная атмосфера для долгих встреч, большие завтраки и авторские напитки.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar rv"><div class="ic">🍳</div><h3>Завтраки с 8:00</h3><p>Большие завтраки с форелью и авокадо, мясной с бифштексом, с креветками и яйцом пашот, крок-мадам и сытный с колбасками.</p></div>
+      <div class="pillar rv"><div class="ic">☕</div><h3>Авторский кофе</h3><p>Фильтр с фермерскими сиропами, айриш кофе, вишнёвый бамбл, крем-топ и холодные айс-латте.</p></div>
+      <div class="pillar rv"><div class="ic">📖</div><h3>Атмосфера</h3><p>Книжные полки, тёплый свет и лучшие кадры — с чашкой кофе в руках «в кадре» с картиной на стене.</p></div>
+      <div class="pillar rv"><div class="ic">⭐</div><h3>4,8 на 2ГИС</h3><p>260 оценок и 165 отзывов. Меню обновлено — новые позиции уже на дегустации.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Меню</div>
+      <h2>Обновлённое меню — с ценами и составами</h2>
+      <p>Как в их меню от «Букинист»: вес, состав и цена у каждой позиции. Аллергии — скажите официанту, полный расчёт КБЖУ предоставят по запросу.</p>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div id="dishes"></div>
+  </div>
+</section>
+
+<!-- CONCEPT -->
+<section>
+  <div class="wrap split">
+    <div class="txt rv">
+      <div class="kicker">О заведении</div>
+      <h2>Lounge Coffee — кофейня, где остаются надолго</h2>
+      <p>«Букинист» — про уютные долгие встречи и кофе по-настоящему. Своя выпечка, ремесленный хлеб на закваске, сиропы Herbarista и сезонные лимонады.</p>
+      <p>Утром — большие завтраки с 8:00 до 12:00: от яичницы со сливочным маслом до шакушки от шефа и сырников с мороженым.</p>
+      <ul class="mini-list">
+        <li>Завтраки целый день — меню не ограничено утром</li>
+        <li>Вафли сладкие и сытные, жульен, мидии в сыре Дорблю</li>
+        <li>Паста, ризотто и тальятелле на каждый день</li>
+        <li>Чайная карта: ассам, каркаде, Саган Дайля и авторские сборы</li>
+      </ul>
+    </div>
+    <div class="rv"><img src="img/vk6.jpg" alt="«Букинист» — кофе с картиной на стене"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section style="background:var(--cream)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Галерея</div>
+      <h2>Блюда, чашки и интерьер</h2>
+      <p>Фотографии из их группы: меню, кофе с латте-артом, книжные полки и фирменные сиропы.</p>
+    </div>
+    <div class="gal rv">
+      <a data-cap="Обновлённое меню"><img src="img/menu1.jpg" alt="Меню «Букинист» — кофе и завтраки"></a>
+      <a data-cap="Кофе с латте-артом"><img src="img/vk5.jpg" alt="Кофе с латте-артом"></a>
+      <a data-cap="Книжные полки"><img src="img/vk4.jpg" alt="Книжные полки"></a>
+      <a data-cap="Сиропы Herbarista"><img src="img/vk3.jpg" alt="Сиропы Herbarista"></a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Контакты</div>
+      <h2>Ленина, 42 — ждём в гости</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="c-block rv">
+        <div class="c-row"><span class="lab">Адрес</span><span class="val">Нижний Тагил, проспект Ленина, 42</span></div>
+        <div class="c-row"><span class="lab">Часы</span><span class="val">08:00 — 22:00 · завтраки с 8:00 до 12:00</span></div>
+        <div class="c-row"><span class="lab">Телефон</span><span class="val"><a href="tel:+79000464679">+7 (900) 046-46-79</a></span></div>
+        <div class="c-row"><span class="lab">ВКонтакте</span><span class="val"><a href="https://vk.ru/bookinist_coffee_nt" target="_blank" rel="noopener">vk.ru/bookinist_coffee_nt</a></span></div>
+        <a class="big-btn" href="tel:+79000464679">Позвонить и забронировать столик</a>
+      </div>
+      <div class="rv">
+        <div class="c-block">
+          <div class="c-row"><span class="lab">Кухня</span><span class="val">завтраки, вафли, салаты, паста, десерты</span></div>
+          <div class="c-row"><span class="lab">Особенности</span><span class="val">большие завтраки, авторский кофе, чайная карта</span></div>
+          <div class="c-row"><span class="lab">Рейтинг</span><span class="val">4,8 на 2ГИС · 260 оценок</span></div>
+          <div class="c-row"><span class="lab">Меню</span><span class="val">обновлено — новые позиции на дегустации</span></div>
+          <a class="big-btn alt" href="#menu">Открыть меню с ценами</a>
+        </div>
+        <div class="map"><iframe title="Карта — Букинист, Ленина 42" src="https://yandex.ru/map-widget/v1/?ll=60.011%2C57.920&z=17&pt=60.011%2C57.920,pm=rdm" loading="lazy"></iframe></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Кафе <b>«Букинист» · Lounge Coffee</b> — Нижний Тагил, проспект Ленина, 42 · +7 (900) 046-46-79</div>
+    <div>Меню, цены и часы — по данным заведения (ВК и 2ГИС)</div>
+  </div>
+</footer>
+
+<script>
+/* ---------- ДАННЫЕ МЕНЮ (из меню заведения) ---------- */
+var CATS = [
+  {id:'zavtrak', name:'Завтраки', note:'с 8:00 до 12:00', items:[
+    ['Сборный завтрак — конструктор','450 ₽','60 гр яичницы + салат, творожный сыр, крутон, лосось/омлет, миндальная стружка'],
+    ['Каша гречневая с грибами и сыром муссо','300 ₽','220 гр · греча, шампиньоны, пармезан, трюфельные сливки'],
+    ['Овсяная каша','270 ₽','180 гр · хлопья, молоко, сливочное масло, мёд'],
+    ['Рисовая каша','270 ₽','180 гр · рис, молоко, масло, грецкий орех'],
+    ['Глазунья с беконом / томатами','230 ₽','200 гр · яйцо, бекон/черри, хлеб на закваске'],
+    ['Омлет с беконом / томатами','280 ₽','200 гр · яйцо, молоко, хлеб на закваске'],
+    ['Скрамбл','230 ₽','180 гр · яйцо, молоко, хлеб на закваске'],
+    ['Шакушка от шефа','410 ₽','280 гр · яйцо, томаты, перец, цукини, баклажаны, зелень'],
+    ['Сырники','250 ₽','150 гр · творог, мука, ванилин'],
+    ['Брауни с мороженым','320 ₽','100 гр · шоколад, творожный сыр 70%, пломбир'],
+    ['Мороженое в ассортименте','110 ₽','60 гр']
+  ]},
+  {id:'kofe', name:'Кофе', note:'', items:[
+    ['Эспрессо','210 ₽','40 мл'],
+    ['Американо','210 / 250 ₽','200 / 300 мл'],
+    ['Капучино','230 / 270 ₽','200 / 300 мл'],
+    ['Флэт уайт','270 / 310 ₽','200 / 300 мл'],
+    ['Латте','270 ₽','300 мл'],
+    ['Фильтр кофе','240 / 270 ₽','200 / 300 мл'],
+    ['Раф сорт самба','290 ₽','300 мл · эспрессо, сливки 10%, ванильный тростниковый сахар'],
+    ['Какао','270 / 350 ₽','200 / 300 мл · какао тертое 50%, молоко 3,2%'],
+    ['Какао белый','270 / 350 ₽','200 / 300 мл'],
+    ['Горячий шоколад','270 / 350 ₽','200 / 300 мл · какао 100%'],
+    ['Матча зелёная/голубая','230 / 270 ₽','200 / 300 мл']
+  ]},
+  {id:'tea', name:'Чай', note:'', items:[
+    ['Ассам','220 ₽','450 мл'],['Эрл Грей','220 ₽','450 мл'],['Сенча','220 ₽','450 мл'],
+    ['Иван чай','220 ₽','450 мл'],['Каркаде','220 ₽','450 мл'],['Грейпфрутовый','220 ₽','450 мл'],
+    ['Травяной чай','220 ₽','450 мл · чабрец, мята, шиповник, змееголов'],
+    ['Саган Дайля','220 ₽','450 мл'],['Молочный улун','220 ₽','450 мл']
+  ]},
+  {id:'authortea', name:'Авторский чай', note:'', items:[
+    ['Клокова, Иван чай, Саган','350 ₽','450 мл · чай, клокова, саган-дайля, сахар'],
+    ['Земляничка, Каркаде, Кардамон','350 ₽','450 мл'],
+    ['Вишня, ассам, специи','350 ₽','450 мл · корица, ваниль, бадьян'],
+    ['Облепиха, ромашка, имбирь','350 ₽','450 мл']
+  ]},
+  {id:'firmen', name:'Фирменные напитки', note:'', items:[
+    ['Айриш кофе','320 ₽','175 мл · эспрессо, сливки 33%, виски 4 б/а'],
+    ['Раф цитрус','320 ₽','300 мл · эспрессо, сливки 10%, цитрусовый сироп'],
+    ['Клоковенный ситбен','250 ₽','300 мл · чай, специи: кардамон, гвоздика, корица'],
+    ['Облепиковый ситбен','250 ₽','300 мл'],
+    ['Бамбо со специями','350 ₽','300 мл · апельсин/грейпфрут, кардамон, гвоздика'],
+    ['Вишнёвый Бамбл','330 ₽','300 мл · эспрессо, вишня, мускатный орех'],
+    ['Облепиховый Бамбл','330 ₽','300 мл']
+  ]},
+  {id:'coldcoffee', name:'Холодный кофе', note:'', items:[
+    ['Кофейный лимонад','330 ₽','300 мл · фильтр, тоник, сироп'],
+    ['Крем-TOP','330 ₽','300 мл · фильтр, сливки, кокосовое молоко, какао'],
+    ['Персиковый айс-латте','350 ₽','300 мл'],
+    ['Флэт уайт с красным апельсином','350 ₽','300 мл'],
+    ['Эспрессо тоник цветочный','350 ₽','300 мл']
+  ]},
+  {id:'lemonade', name:'Лимонады', note:'300 / 500 мл', items:[
+    ['Земляничный мохито','330 / 490 ₽','содовая, мята, лайм'],
+    ['Брусника–Розмарин','330 / 490 ₽','содовая, сироп, роза, лайм'],
+    ['Черничный','330 / 490 ₽','содовая, мята, лайм'],
+    ['Пина-колада','330 / 490 ₽','содовая, кокосовое молоко, ананас'],
+    ['Цитрус','330 / 490 ₽','цитрусовый сироп, лайм'],
+    ['Саган, ромашка, манго','330 / 490 ₽',''],
+    ['Малина, мята','330 / 490 ₽','']
+  ]},
+  {id:'beskofe', name:'Без кофеина', note:'', items:[
+    ['Вишневый саузер','330 ₽','300 мл · кардамон, корица, гвоздика, бадьян'],
+    ['Матча земляника–клубника','350 ₽','300 мл']
+  ]},
+  {id:'fresh', name:'Фреши и напитки', note:'', items:[
+    ['Фреш апельсиновый','400 ₽','300 мл'],['Фреш грейпфрутовый','400 ₽','300 мл'],
+    ['Вода «Тайсая» с газом / без газа','210 ₽','0,5 л'],
+    ['«Кола»','250 ₽','0,33 л'],['Сок яблочный','220 ₽','0,2 л'],
+    ['Фильтр кофе с фермерскими сиропами','570 ₽','300 мл + сиропы 20/20/20 гр']
+  ]},
+  {id:'addons', name:'Добавки', note:'', items:[
+    ['Мёд','40 ₽','30 гр'],['Лимон / апельсин','30 ₽','30 гр'],['Сироп','30 ₽','30 мл'],
+    ['Молоко','30 ₽','30 мл'],['Сироп HERBARISTA','60 ₽','12 мл · корица, кардамон, ваниль, бадьян'],
+    ['Имбирь / ромашка / чабрец / жасмин / мята','20 ₽','4–6 гр'],
+    ['Альтернативное молоко','80 / 110 ₽','150 / 220 мл'],
+    ['Варенье малиновое / вишнёвое / брусничное / клубничное','70 ₽','30 гр'],
+    ['Сметана / сгущённое молоко / сливочное масло','70 ₽','30 гр'],
+    ['Яйцо / томаты черри / микс салатов / бекон','70–90 ₽','1 шт / 50 / 20 / 90 гр'],
+    ['Форель / творожный сыр / пармезан / ветчина / колбаски чоризо / креветки','120 ₽','50 гр'],
+    ['Ростбиф','150 ₽','50 гр']
+  ]},
+  {id:'snacks', name:'Закуски', note:'', items:[
+    ['Картофельные дранки со сметаной','230 ₽','200 гр · картофель, яйцо, кукурузный крахмал, лук'],
+    ['Блины с начинкой на выбор','210 ₽','130 гр · сметана, джем, сгущёнка'],
+    ['Сэндвич с тунцом','260 ₽','160 гр · бриошь, тунец, майонез, зелень, огурцы'],
+    ['Сэндвич с беконом','260 ₽','120 гр · бриошь, тартагно, бекон, лук'],
+    ['Брускетта с фортелем','190 ₽','70 гр · хлеб на закваске, сёмга, перец'],
+    ['Брускетта с беконом','190 ₽','70 гр · каймак, томаты, кленовый сироп'],
+    ['Жульен','350 ₽','220 гр · курица, шампиньоны, сливки, моцарелла'],
+    ['Запеканка с мидиями и сыром Дорблю','450 ₽','200 гр']
+  ]},
+  {id:'waffles', name:'Вафли', note:'', items:[
+    ['Вафля с беконом, соусом Айоли и кленовым сиропом','470 ₽','200 гр · яйцо пашот, черри, каймак'],
+    ['Вафля с фортелем и соусом Голландез','490 ₽','220 гр'],
+    ['Вафля с кунжутом и сырным муссом','470 ₽','165 гр'],
+    ['Сладкая вафля с малиновым вареньем и мороженым','470 ₽','150 гр'],
+    ['Сладкая вафля с вареньем из кедровых шишек и солёной карамелью','470 ₽','150 гр · кедровый орех, миндаль, сметана']
+  ]},
+  {id:'salads', name:'Салаты', note:'', items:[
+    ['Салат с фортелем и брусникой','510 ₽','200 гр · микс, помидоры, лук пашот'],
+    ['Салат с креветками и хрустящим баклажаном','510 ₽','200 гр · кунжут, кедровый орех'],
+    ['Салат с ростбифом, картофелем и Айоли','540 ₽','200 гр · говядина, каперсы, черри'],
+    ['Овощной салат','410 ₽','220 гр · сыр, орех, медовая заправка']
+  ]},
+  {id:'hot', name:'Горячее', note:'', items:[
+    ['Спагетти карбонара','570 ₽','230 гр · бекон, сливки 33%, пармезан'],
+    ['Тальятелле с курицей и креветками','570 ₽','250 гр'],
+    ['Паста с фортелем и икрой масаго','660 ₽','200 гр'],
+    ['Паста с мидиями','660 ₽','250 гр · вонголе, белое вино, томаты'],
+    ['Ризотто с грибами и говядиной','660 ₽','220 гр · арборио, деми-глас'],
+    ['Ризотто с креветками','660 ₽','220 гр · пармезан, устричный соус']
+  ]},
+  {id:'bread', name:'Ремесленный хлеб', note:'40 / 280 гр · 40 / 240 ₽', items:[
+    ['Луковый','40 / 240 ₽','40 / 280 гр · пшеничная, ржаная, лук'],
+    ['На кунжутной муке с семечками','40 / 240 ₽','40 / 280 гр · тыквенные и подсолнечные'],
+    ['Ржаной с солодом, черносливом и коноплёй','40 / 240 ₽','40 / 280 гр · тмин, кориандр'],
+    ['С семенами чиа и льна','40 / 240 ₽','40 / 280 гр · рисовая мука, лён']
+  ]}
+];
+
+var items = [];
+function esc(s){ return String(s).replace(/&/g,'&').replace(/</g,'<'); }
+function render(){
+  var chips = document.getElementById('chips');
+  var active = document.body.dataset.cat || 'all';
+  chips.innerHTML = '<button class="fchip'+(active==='all'?' on':'')+'" data-cat="all">Всё меню</button>' +
+    CATS.map(c=>'<button class="fchip'+(active===c.id?' on':'')+'" data-cat="'+c.id+'">'+c.name+'</button>').join('');
+  var body = document.getElementById('dishes');
+  var html = '';
+  CATS.forEach(function(c){
+    if(active!=='all' && active!==c.id) return;
+    html += '<div class="cat"><div class="cat-title"><h3>'+c.name+'</h3><span class="rule"></span>'+(c.note?'<span class="note">'+c.note+'</span>':'')+'</div><div class="dishes">';
+    c.items.forEach(function(it){
+      html += '<div class="dish rv"><div class="dish-top"><span class="dish-name">'+esc(it[0])+'</span><span class="dish-price">'+it[1]+'</span></div>'+
+              (it[2]?'<div class="dish-meta">'+esc(it[2])+'</div>':'')+'</div>';
+    });
+    html += '</div></div>';
+  });
+  body.innerHTML = html;
+  items = [].slice(document.querySelectorAll('.dish'));
+  reveal();
+}
+function reveal(){
+  items.forEach(function(el){
+    var r = el.getBoundingClientRect();
+    if(r.top < window.innerHeight - 40) el.classList.add('shown');
+  });
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest('.fchip'); if(!b) return;
+  document.body.dataset.cat = b.dataset.cat;
+  render();
+});
+window.addEventListener('scroll', function(){ requestAnimationFrame(reveal); }, {passive:true});
+render();
+setTimeout(reveal, 300);
+
+/* ---------- СТАТУС ОТКРЫТ / ЗАКРЫТ ---------- */
+(function(){
+  var d = new Date(), h = d.getHours();
+  var open = h >= 8 && h < 22;
+  var el = document.getElementById('statusTxt');
+  if(open){
+    document.getElementById('dot').className = 'dot';
+    el.textContent = 'Открыто — ждём в гости';
+  } else {
+    document.getElementById('dot').className = 'dot shut';
+    el.textContent = h >= 6 && h < 8 ? 'Скоро открываемся — завтраки с 8:00' : 'Закрыто — до 08:00. Завтраки ждут вас утром';
+  }
+})();
+</script>
+</body>
+</html>
