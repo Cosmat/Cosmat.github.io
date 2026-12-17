@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Театр хореографии ДУНКАН — танцы для детей и взрослых · Нижний Тагил, Огаркова 2ж</title>
+<meta name="description" content="Театр хореографии ДУНКАН в Нижнем Тагиле: занятия для детей 3–15 лет, подростков и взрослых, сцена и выступления. Расписание 9:00–20:00, ул. Огаркова, 2ж. Запись в ВК и по телефону.">
+<style>
+  :root{
+    --bg:#120b12;
+    --bg2:#1a101c;
+    --card:#221626;
+    --gold:#c9a227;
+    --gold2:#e6c453;
+    --plum:#5a1e3c;
+    --cream:#f3ead9;
+    --muted:#b3a3ae;
+    --line:rgba(243,234,217,.14);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--cream);font-family:"Segoe UI",Arial,sans-serif;line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px}
+
+  .top{display:flex;justify-content:space-between;align-items:center;gap:10px;
+       padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .top .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .top .brand i{color:var(--gold2);font-style:normal}
+  .top .tel{color:var(--muted)}
+  .top .tel b{color:var(--cream);font-weight:600}
+
+  .hero{position:relative;overflow:hidden;background:
+      radial-gradient(120% 90% at 50% -10%, rgba(201,162,39,.28), transparent 60%),
+      radial-gradient(90% 70% at 85% 20%, rgba(90,30,60,.55), transparent 65%),
+      linear-gradient(180deg,#1b1020,#120b12)}
+  .hero:before{content:"";position:absolute;inset:0;
+    background:repeating-conic-gradient(from 0deg at 50% -12%, rgba(243,234,217,.05) 0deg 2deg, transparent 2deg 10deg);
+    mix-blend-mode:screen;opacity:.5}
+  .hero .in{position:relative;padding:86px 0 60px;text-align:center}
+  .kicker{color:var(--gold2);letter-spacing:.26em;font-size:12px;text-transform:uppercase;margin:0 0 14px}
+  h1{font-size:clamp(36px,8vw,64px);line-height:1.02;margin:0 0 14px;text-transform:uppercase;letter-spacing:-.5px}
+  h1 em{display:block;font-style:normal;color:var(--gold2)}
+  .lead{color:var(--muted);max-width:34em;margin:0 auto 24px;font-size:15px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:6px;
+       font-weight:600;font-size:14px;letter-spacing:.04em;border:1px solid transparent;transition:transform .2s}
+  .btn:active{transform:scale(.97)}
+  .btn.gold{background:var(--gold);color:#17100a}
+  .btn.gold:hover{background:var(--gold2)}
+  .btn.ghost{border-color:var(--line);color:var(--cream)}
+  .btn.ghost:hover{border-color:var(--gold2)}
+  .rating{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:9px 16px;
+      border:1px solid var(--line);border-radius:999px;color:var(--cream);font-size:13.5px;background:rgba(201,162,39,.08)}
+  .rating b{color:var(--gold2)}
+
+  section{padding:42px 0}
+  .h2{font-size:clamp(22px,4.5vw,34px);margin:0 0 6px;text-transform:uppercase;letter-spacing:.02em}
+  .h2 span{color:var(--gold2)}
+  .sub{color:var(--muted);margin:0 0 22px;font-size:14px}
+
+  .advs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .adv{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+  .adv b{display:block;margin:0 0 6px;font-size:16px;color:var(--cream)}
+  .adv p{margin:0;color:var(--muted);font-size:13.5px}
+  .adv .ic{font-size:22px;margin-bottom:8px}
+
+  .ages{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .age{background:linear-gradient(180deg,var(--bg2),var(--card));border:1px solid var(--line);
+       border-radius:12px;padding:18px;transition:transform .2s,border-color .2s}
+  .age:hover{transform:translateY(-3px);border-color:rgba(201,162,39,.55)}
+  .age b{display:block;font-size:16.5px;margin:0 0 4px}
+  .age small{color:var(--muted);display:block;margin-bottom:10px;font-size:12.5px}
+  .age em{font-style:normal;color:var(--gold2);font-weight:700;font-size:19px}
+  .age.free em{color:#8fd18f}
+  .price-note{color:var(--muted);font-size:12.5px;margin:12px 2px 0}
+
+  .record{background:var(--bg2)}
+  .formbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .formbox h3{margin:0 0 4px;font-size:23px}
+  .formbox .tip{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  label{font-size:12.5px;color:var(--muted);display:block;margin-bottom:4px}
+  input,select,textarea{width:100%;background:#190f1c;border:1px solid var(--line);border-radius:6px;
+      padding:11px 12px;color:var(--cream);font:inherit;font-size:14.5px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold2)}
+  textarea{min-height:64px;resize:vertical}
+  .full{grid-column:1/-1}
+  .formactions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .hint{color:var(--muted);font-size:12.5px;margin:10px 2px 0}
+
+  .contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+  .cc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .cc b{display:block;color:var(--gold2);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+  .cc p{margin:0;color:var(--cream);font-size:15px}
+  .cc small{color:var(--muted)}
+
+  footer{border-top:1px solid var(--line);padding:20px 0 30px;color:var(--muted);font-size:12.5px;text-align:center}
+
+  .rv{opacity:0;transform:translateY(16px)}
+  .rv.shown{opacity:1;transform:none;transition:all .6s ease}
+
+  @media(max-width:560px){ .fgrid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <div class="brand">ТЕАТР ХОРЕОГРАФИИ <i>ДУНКАН</i></div>
+  <div class="tel">Нижний Тагил · Огаркова, 2ж · <b>+7 (912) 222-89-08</b></div>
+</header>
+
+<section class="hero">
+  <div class="wrap in">
+    <p class="kicker">Театр хореографии · Нижний Тагил · ул. Огаркова, 2ж</p>
+    <h1>Учебный год <em>в ритме танца</em></h1>
+    <p class="lead">Навыки, сцена, лидерство — так о своём учебном году говорит «Дункан». Занятия для детей от трёх лет, подростков и взрослых: от первых шагов до выступлений.</p>
+    <div class="cta">
+      <a class="btn gold" href="https://vk.ru/dunkannt" target="_blank" rel="noopener">Написать в ВК</a>
+      <a class="btn ghost" href="https://wa.me/79122228908" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn ghost" href="tel:+79122228908">Позвонить</a>
+    </div>
+    <div class="rating">5,0 на 2ГИС · <b>30 оценок</b> · <b>73 фото</b> в справочнике</div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <section>
+    <h2 class="h2">Здесь <span>танцуют всей семьёй</span></h2>
+    <p class="sub">Возрастные группы от трёх до тридцати с лишним — мама с дочкой могут быть в одном здании, но на разных занятиях.</p>
+    <div class="advs">
+      <div class="adv rv"><div class="ic">🎭</div><b>Театр, а не просто секция</b><p>«Дункан» позиционирует себя как театр хореографии: ставит цели не только на тренировку, но и на сцену — навыки, сцена, лидерство.</p></div>
+      <div class="adv rv"><div class="ic">🕘</div><b>С 9:00 до 20:00</b><p>Занятия утром и вечером: до работы, после школы, после института. Обеденный перерыв с 12:00 до 13:00.</p></div>
+      <div class="adv rv"><div class="ic">⭐️</div><b>5,0 на 2ГИС</b><p>Тридцать оценок в справочнике — родители и взрослые ученики возвращаются и рекомендуют.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="h2">Направления и <span>занятия</span></h2>
+    <p class="sub">Возрастные группы и стоимость — по данным справочника 2ГИС, декабрь 2026. Первый шаг — написать в ВК или позвонить.</p>
+    <div class="ages">
+      <div class="age rv"><b>Малыши 3–5 лет</b><small>Первые шаги, ритм, игра</small><em>от 1 280 ₽</em></div>
+      <div class="age rv"><b>Дети 5–7 лет</b><small>Учебный год в ритме танца</small><em>от 2 960 ₽</em></div>
+      <div class="age rv"><b>Дети 7–10 лет</b><small>Техника, танцевальная база</small><em>от 4 200 ₽</em></div>
+      <div class="age rv"><b>Дети 10–13 лет</b><small>Подготовка к сцене</small><em>от 4 200 ₽</em></div>
+      <div class="age rv"><b>Подростки 13–15 лет</b><small>Современная хореография</small><em>от 2 960 ₽</em></div>
+      <div class="age rv"><b>Взрослые 30+</b><small>Тело, пластика, настроение</small><em>от 2 960 ₽</em></div>
+      <div class="age free rv"><b>Молодёжь 18–35</b><small>Бесплатная группа</small><em>бесплатно</em></div>
+    </div>
+    <p class="price-note">Стоимость указана как «от» — зависит от программы и количества занятий. Точный график и условия — по телефону или в группе ВК.</p>
+  </section>
+
+  <section class="record">
+    <div class="formbox rv">
+      <h3>Записаться на занятие</h3>
+      <p class="tip">Заявка уйдёт готовым текстом в WhatsApp — или позвоните сами, ответим и подберём группу по возрасту.</p>
+      <div class="fgrid">
+        <div><label>Как к вам обращаться</label><input id="f-name" placeholder="Имя родителя или ученика"></div>
+        <div><label>Телефон для связи</label><input id="f-phone" type="tel" placeholder="+7 ..."></div>
+        <div class="full"><label>Возрастная группа</label>
+          <select id="f-group">
+            <option>Дети 3–5 лет</option>
+            <option>Дети 5–7 лет</option>
+            <option>Дети 7–10 лет</option>
+            <option>Дети 10–13 лет</option>
+            <option>Подростки 13–15 лет</option>
+            <option>Взрослые 30+</option>
+            <option>Молодёжь 18–35</option>
+          </select>
+        </div>
+        <div><label>Удобное время</label><input id="f-time" type="time"></div>
+        <div><label>Удобный день</label><input id="f-date" type="date"></div>
+        <div class="full"><label>Вопрос</label><textarea id="f-note" placeholder="Например: „хотим попробовать первое занятие осенью"></textarea></div>
+      </div>
+      <div class="formactions">
+        <a class="btn gold" id="wa-send" href="#" target="_blank" rel="noopener">Отправить заявку в WhatsApp</a>
+        <a class="btn ghost" href="tel:+79122228908">Позвонить</a>
+        <a class="btn ghost" href="https://vk.ru/dunkannt" target="_blank" rel="noopener">Группа ВК</a>
+      </div>
+      <p class="hint">Заявка уйдёт готовым текстом в WhatsApp +7 (912) 222-89-08. Второй номер — +7 (982) 674-08-00.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="h2">Как <span>найти</span></h2>
+    <div class="contacts">
+      <div class="cc rv"><b>Адрес</b><p>Нижний Тагил,<br>ул. Огаркова, 2ж<br><small>Центр м-н, Ленинский район</small></p></div>
+      <div class="cc rv"><b>Режим</b><p>Ежедневно 9:00–20:00<br><small>обед с 12:00 до 13:00</small></p></div>
+      <div class="cc rv"><b>Запись</b><p>+7 (912) 222-89-08<br>+7 (982) 674-08-00<br><small>duncan.n.tagil@gmail.com</small></p></div>
+      <div class="cc rv"><b>Мы ВКонтакте</b><p><small>новости, анонсы, фото выступлений:</small><br>vk.ru/dunkannt</p></div>
+    </div>
+    <p class="sub" style="margin-top:14px"><a href="https://yandex.ru/maps/?text=Нижний Тагил, улица Огаркова 2ж" target="_blank" rel="noopener" style="color:var(--gold2)">Открыть адрес на карте →</a></p>
+  </section>
+
+</main>
+
+<footer>© Театр хореографии «Дункан» · Нижний Тагил, ул. Огаркова, 2ж · ИП Сморкалова К. В. · +7 (912) 222-89-08</footer>
+
+<script>
+(function(){
+  var items = [].slice.call(document.querySelectorAll('.rv'));
+  function chk(){
+    var h = window.innerHeight || document.documentElement.clientHeight;
+    items.forEach(function(el){ if(el.getBoundingClientRect().top < h - 60) el.classList.add('shown'); });
+  }
+  window.addEventListener('scroll', chk); chk();
+
+  var PHONE = '79122228908';
+  document.getElementById('wa-send').addEventListener('click', function(e){
+    e.preventDefault();
+    var t = 'Здравствуйте! Хочу записаться в театр хореографии «Дункан».';
+    var name = document.getElementById('f-name').value.trim();
+    var phone = document.getElementById('f-phone').value.trim();
+    var group = document.getElementById('f-group').value;
+    var date = document.getElementById('f-date').value;
+    var time = document.getElementById('f-time').value;
+    var note = document.getElementById('f-note').value.trim();
+    if(name) t += '\nИмя: ' + name;
+    if(group) t += '\nГруппа: ' + group;
+    if(date) t += '\nДата: ' + date;
+    if(time) t += '\nВремя: ' + time;
+    if(phone) t += '\nТелефон: ' + phone;
+    if(note) t += '\nВопрос: ' + note;
+    window.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent(t), '_blank');
+  });
+})();
+</script>
+</body>
+</html>
