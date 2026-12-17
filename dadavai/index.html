@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Да, давай! — кофейня в Нижнем Тагиле | Циолковского, 24</title>
+<meta name="description" content="Кофейня «Да, давай!»: латте и чизкейк, сэндвичи с форелью, уют и атмосфера. Циолковского, 24. Рейтинг 4,9 из 54 на 2ГИС.">
+<style>
+:root{
+  --cream:#fdf6ee; --paper:#f7ecdd; --ink:#332418; --brown:#4b3421; --caramel:#b97a3c;
+  --car-d:#96562a; --line:#e8d8c3; --muted:#8a7259; --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:Georgia,'Times New Roman',serif}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+/* HERO */
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden;background:var(--brown)}
+.hero::before{content:"";position:absolute;inset:0;background:url('img/v2.jpg') center/cover no-repeat;filter:brightness(.5)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(51,36,24,.2),rgba(51,36,24,.55) 70%,var(--cream))}
+.hero-in{position:relative;z-index:2;width:100%}
+.hero-card{max-width:540px;background:rgba(253,246,238,.94);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:22px;padding:42px 38px;margin:70px 0}
+.kicker{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--car-d);font-weight:700;margin-bottom:14px}
+h1{font-size:clamp(34px,5.4vw,48px);line-height:1.08}
+.hero-card .sub{margin-top:14px;color:var(--muted);font-size:16px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{background:#fff;border:1px solid var(--line);color:var(--ink);padding:9px 16px;border-radius:999px;font-size:13.5px;font-weight:600}
+.chip b{color:var(--car-d)}
+.hero-cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 26px;border-radius:12px;font-size:15px;font-weight:700;transition:.2s;border:1px solid transparent}
+.btn-caramel{background:var(--caramel);color:#fff}
+.btn-caramel:hover{background:var(--car-d)}
+.btn-out{border-color:var(--caramel);color:var(--car-d)}
+.btn-out:hover{background:#fff}
+section{padding:76px 0}
+.sec-head{max-width:620px;margin-bottom:34px}
+.sec-head p{margin-top:12px;color:var(--muted);font-size:16px}
+h2{font-size:clamp(27px,4.4vw,38px);line-height:1.14}
+/* PERSONA CARDS */
+.cards4{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px}
+.p-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.18s}
+.p-card:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(75,52,33,.12)}
+.p-card img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.p-card .body{padding:16px 18px 18px}
+.p-card h3{font-size:18px;margin-bottom:6px}
+.p-card p{font-size:13.5px;color:var(--muted)}
+/* MENU BLOCK */
+.menu-box{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:34px 32px}
+.menu-list{list-style:none;margin-top:18px}
+.menu-list li{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line);font-size:15.5px;flex-wrap:wrap}
+.menu-list li:last-child{border-bottom:none}
+.menu-list .price-note{font-size:13px;color:var(--car-d);font-weight:700}
+/* QUOTES */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.quote{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 22px;position:relative}
+.quote::before{content:"„";position:absolute;top:6px;left:14px;font-family:Georgia,serif;font-size:52px;color:var(--caramel);opacity:.35}
+.quote p{font-size:14.5px;color:var(--ink);margin-top:14px}
+.quote .who{margin-top:12px;font-size:12.5px;color:var(--muted)}
+/* GALLERY */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.gal{grid-template-columns:repeat(2,1fr)}}
+.gal img{border-radius:14px;width:100%;aspect-ratio:3/4;object-fit:cover;transition:.35s}
+.gal img:hover{transform:scale(1.03)}
+/* CONTACT */
+#contact{background:var(--brown);color:#f4e8d8}
+#contact .kicker{color:var(--caramel)}
+#contact h2{color:#fff}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:32px}
+@media(max-width:860px){.c-grid{grid-template-columns:1fr}}
+.c-block{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:26px}
+.c-row{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:15px}
+.c-row:last-child{border-bottom:none}
+.c-row .lab{color:#c4ad92;min-width:120px}
+.c-row .val{font-weight:600}
+.c-row .val a{color:#e8b47e}
+.big-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--caramel);color:#fff;padding:16px;border-radius:12px;font-weight:700;font-size:15.5px;margin-top:14px;transition:.2s}
+.big-btn:hover{background:var(--car-d)}
+.big-btn.alt{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff}
+.big-btn.alt:hover{background:rgba(255,255,255,.1)}
+footer{background:#241a10;color:#a8917a;padding:30px 0;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer b{color:#e5d3bd}
+.rv{opacity:0;transform:translateY(16px);transition:.55s ease}
+.rv.shown{opacity:1;transform:none}
+@media(max-width:640px){section{padding:56px 0}.hero-card{padding:32px 26px;margin:54px 0}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-in"><div class="wrap">
+    <div class="hero-card rv">
+      <div class="kicker">Кофейня · Нижний Тагил</div>
+      <h1>Да, давай!</h1>
+      <p class="sub">Место, где начинается хорошее настроение.<br>Ароматный кофе, любимые напитки и уютная атмосфера.</p>
+      <div class="hero-chips">
+        <span class="chip">Рейтинг <b>4,9</b> из 54 на 2ГИС</span>
+        <span class="chip">Латте и чизкейк</span>
+        <span class="chip">Сэндвичи с форелью</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-caramel" href="https://vk.ru/im?sel=-223305218" target="_blank" rel="noopener">Написать в ВКонтакте</a>
+        <a class="btn btn-out" href="#menu">Что в меню</a>
+      </div>
+    </div>
+  </div></div>
+</header>
+
+<!-- PERSONA CARDS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Из их группы</div>
+      <h2>Какой кофе описывает вас?</h2>
+      <p>Кофейня сама придумала игру для гостей: пять карточек — пять характеров. Это их живо — они же двигают группу каждый день.</p>
+    </div>
+    <div class="cards4">
+      <div class="p-card rv"><img src="img/v3.jpg" alt="Эспрессо"><div class="body"><h3>Эспрессо</h3><p>«Вы человек действия. Не любите лишних слов, цените своё время и точно знаете, чего хотите».</p></div></div>
+      <div class="p-card rv"><img src="img/v4.jpg" alt="Капучино"><div class="body"><h3>Капучино</h3><p>«Вы гармоничная натура. Любите, когда всё в меру: немножко нежности, немножко бодрости».</p></div></div>
+      <div class="p-card rv"><img src="img/v5.jpg" alt="Латте"><div class="body"><h3>Латте</h3><p>«Вы цените уют, комфорт и маленькие радости жизни. Умеете находить счастье в мелочах».</p></div></div>
+      <div class="p-card rv"><img src="img/v6.jpg" alt="Американо"><div class="body"><h3>Американо</h3><p>«Вы цените простоту и не гонитесь за лишним. Практичные, с отличным чувством ритма».</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Меню</div>
+      <h2>Что пьют и едят в гостях</h2>
+    </div>
+    <div class="menu-box rv">
+      <ul class="menu-list">
+        <li><span>Классика: эспрессо, американо, капучино, латте, флэт уайт</span><span class="price-note">спросите у баристы</span></li>
+        <li><span>Латте с латте-артом — визитная карточка кофейни</span><span class="price-note">в меню</span></li>
+        <li><span>Чизкейк — гости благодарят за него отдельно</span><span class="price-note">в меню</span></li>
+        <li><span>Сэндвичи с беконом, курицей и форелью</span><span class="price-note">в меню</span></li>
+        <li><span>Напитки на любой вкус — от классики до сезонных</span><span class="price-note">уточняйте</span></li>
+      </ul>
+      <p style="margin-top:16px;color:var(--muted);font-size:13.5px">Кофейня не публикует цены в интернете — мы не выдумываем их. Полное меню — в группе ВК или у стойки.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTES -->
+<section>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Отзывы гостей</div>
+      <h2>Что пишут люди</h2>
+      <p>Цитаты — из комментариев их группы и 2ГИС (39 отзывов).</p>
+    </div>
+    <div class="quotes">
+      <div class="quote rv"><p>Спасибо за латте и чизкейк.</p><div class="who">Дарья, комментарий в группе</div></div>
+      <div class="quote rv"><p>Эстетично, вкусно, оригинально, атмосферно.</p><div class="who">Олесия, комментарий в группе</div></div>
+      <div class="quote rv"><p>Спасибо за вкусные напитки и уют.</p><div class="who">Евгений, комментарий в группе</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section style="background:var(--paper)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Галерея</div>
+      <h2>Атмосфера кофейни</h2>
+      <p>Фото из их группы: интерьер с кирпичом и растениями, кофе и авторские карточки.</p>
+    </div>
+    <div class="gal rv">
+      <img src="img/v1.jpg" alt="Интерьер кофейни">
+      <img src="img/v2.jpg" alt="Латте">
+      <img src="img/v5.jpg" alt="Айс-латте">
+      <img src="img/v3.jpg" alt="Эспрессо">
+      <img src="img/v6.jpg" alt="Американо">
+      <img src="img/v4.jpg" alt="Капучино">
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Контакты</div>
+      <h2>Прийти за кофе</h2>
+    </div>
+    <div class="c-grid">
+      <div class="c-block rv">
+        <div class="c-row"><span class="lab">Адрес</span><span class="val">Нижний Тагил, улица Циолковского, 24</span></div>
+        <div class="c-row"><span class="lab">Открытие</span><span class="val">с 9:00 (по данным 2ГИС)</span></div>
+        <div class="c-row"><span class="lab">Группа</span><span class="val"><a href="https://vk.ru/da_davai_nt" target="_blank" rel="noopener">vk.ru/da_davai_nt</a></span></div>
+        <div class="c-row"><span class="lab">Рейтинг</span><span class="val">4,9 из 54 на 2ГИС · 39 отзывов</span></div>
+        <a class="big-btn" href="https://vk.ru/im?sel=-223305218" target="_blank" rel="noopener">Написать в ВКонтакте</a>
+      </div>
+      <div class="c-block rv">
+        <div class="c-row"><span class="lab">Кофе</span><span class="val">классика, латте с артом, сезонное</span></div>
+        <div class="c-row"><span class="lab">Десерты</span><span class="val">чизкейк и не только</span></div>
+        <div class="c-row"><span class="lab">Еда</span><span class="val">сэндвичи с беконом, курицей, форелью</span></div>
+        <div class="c-row"><span class="lab">Атмосфера</span><span class="val">уют, эстетика, живая группа</span></div>
+        <a class="big-btn alt" href="#menu">Что в меню</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Кофейня «Да, давай!» — улица Циолковского, 24, Нижний Тагил</div>
+    <div>Отзывы, цитаты и фото — из группы ВК и 2ГИС кофейни</div>
+  </div>
+</footer>
+
+<script>
+var items = [];
+function reveal(){
+  items.forEach(function(el){
+    var r = el.getBoundingClientRect();
+    if(r.top < window.innerHeight - 30) el.classList.add('shown');
+  });
+}
+document.querySelectorAll('.rv').forEach(function(el){ items.push(el); });
+window.addEventListener('scroll', function(){ requestAnimationFrame(reveal); }, {passive:true});
+setTimeout(reveal, 350);
+</script>
+</body>
+</html>
