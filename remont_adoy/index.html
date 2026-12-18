@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ремонт от А до Я — строительная компания в Нижнем Тагиле · ремонт квартир и домов · бесплатный замер</title>
+<meta name="description" content="Строительная компания «Ремонт от А до Я», Нижний Тагил. Ремонт квартир и домов, бесплатный замер, смета по факту. 4,9 из 141 оценки 2ГИС. Учительская 12. WhatsApp, VK, Telegram.">
+<style>
+  :root{
+    --bg:#111418;
+    --bg2:#171c22;
+    --card:#1e242c;
+    --line:rgba(255,255,255,.1);
+    --amber:#f0a02a;
+    --amber2:#ffc35c;
+    --ink:#f4f1ea;
+    --muted:#a9b0b8;
+    --blue:#3f7fb5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px}
+
+  .top{display:flex;justify-content:space-between;align-items:center;gap:10px;
+       padding:14px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+  .top .brand{font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+  .top .brand i{color:var(--amber);font-style:normal}
+  .top b{color:var(--ink)}
+
+  .hero{position:relative;overflow:hidden;background:var(--bg2)}
+  .hero img{width:100%;height:380px;object-fit:cover}
+  .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,20,24,.15),rgba(17,20,24,.9))}
+  .hero .in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:30px 0 26px}
+  .kicker{color:var(--amber2);letter-spacing:.22em;font-size:12px;text-transform:uppercase;margin:0 0 10px}
+  h1{font-size:clamp(30px,6.5vw,52px);line-height:1.05;margin:0 0 10px;text-transform:uppercase;letter-spacing:-.5px}
+  h1 em{font-style:normal;color:var(--amber)}
+  .lead{color:var(--muted);max-width:34em;margin:0 0 18px;font-size:15px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:6px;
+       font-weight:600;font-size:14px;border:1px solid transparent}
+  .btn.amber{background:var(--amber);color:#1a1206}
+  .btn.amber:hover{background:var(--amber2)}
+  .btn.ghost{border-color:var(--line);color:var(--ink)}
+  .btn.ghost:hover{border-color:var(--amber)}
+  .rating{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 16px;border:1px solid var(--line);
+      border-radius:999px;font-size:13px;background:rgba(240,160,42,.08);color:var(--ink);width:fit-content}
+  .rating b{color:var(--amber2)}
+
+  section{padding:40px 0}
+  .h2{font-size:clamp(22px,4.5vw,32px);margin:0 0 8px;text-transform:uppercase}
+  .h2 span{color:var(--amber)}
+  .sub{color:var(--muted);margin:0 0 20px;font-size:14px}
+
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+  .step b{display:flex;align-items:center;gap:10px;font-size:16px;margin:0 0 6px}
+  .step b i{font-style:normal;color:var(--amber);font-size:22px}
+  .step p{margin:0;color:var(--muted);font-size:13.5px}
+  .step.free{border-color:rgba(240,160,42,.55)}
+
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+  .fact{background:linear-gradient(180deg,var(--bg2),var(--card));border:1px solid var(--line);border-radius:10px;padding:16px;text-align:center}
+  .fact b{display:block;color:var(--amber2);font-size:24px;margin-bottom:2px}
+  .fact small{color:var(--muted);font-size:12.5px}
+
+  .about{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:center}
+  .about img{border-radius:12px;border:1px solid var(--line)}
+  .about .txt p{color:var(--muted);margin:0 0 12px;font-size:14.5px}
+  .about .quote{border-left:3px solid var(--amber);padding:6px 0 6px 14px;color:var(--ink);font-size:14.5px;margin:0 0 14px}
+
+  .contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .cc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .cc b{display:block;color:var(--amber2);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+  .cc p{margin:0;font-size:15px}
+  .cc small{color:var(--muted)}
+
+  .formbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .formbox h3{margin:0 0 4px;font-size:22px}
+  .formbox .tip{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  label{font-size:12.5px;color:var(--muted);display:block;margin-bottom:4px}
+  input,select,textarea{width:100%;background:#1a1f26;border:1px solid var(--line);border-radius:6px;
+      padding:11px 12px;color:var(--ink);font:inherit;font-size:14.5px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--amber)}
+  textarea{min-height:60px;resize:vertical}
+  .full{grid-column:1/-1}
+  .formactions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .hint{color:var(--muted);font-size:12.5px;margin:10px 2px 0}
+
+  footer{border-top:1px solid var(--line);padding:20px 0 30px;color:var(--muted);font-size:12.5px;text-align:center}
+
+  .rv{opacity:0;transform:translateY(16px)}
+  .rv.shown{opacity:1;transform:none;transition:all .6s ease}
+  @media(max-width:560px){ .fgrid{grid-template-columns:1fr} .about{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <div class="brand">РЕМОНТ <i>ОТ А ДО Я</i></div>
+  <div>Строительная компания · Нижний Тагил · <b>+7 992 011-69-13</b></div>
+</header>
+
+<section class="hero">
+  <img src="img/hero.jpg" alt="Готовая ванная комната — работа компании «Ремонт от А до Я»">
+  <div class="shade"></div>
+  <div class="in wrap">
+    <p class="kicker">Строительная компания · Нижний Тагил</p>
+    <h1>Ремонт <em>под ключ</em> — без нервов</h1>
+    <p class="lead">Квартиры, дома и помещения. Создаём для вас комфорт: замер, смета, работа, сдача. Бесплатный замер по телефону — в тот же день.</p>
+    <div class="cta">
+      <a class="btn amber" href="https://wa.me/79920116913" target="_blank" rel="noopener">Написать в WhatsApp</a>
+      <a class="btn ghost" href="tel:+79920116913">Позвонить</a>
+      <a class="btn ghost" href="https://vk.ru/remontotadoya96" target="_blank" rel="noopener">Группа ВК</a>
+    </div>
+    <div class="rating">4,9 на 2ГИС · <b>141 оценка</b> · <b>139 отзывов</b> · <b>90 фото работ</b></div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <section>
+    <h2 class="h2">Как <span>работаем</span></h2>
+    <p class="sub">Все четыре шага — стандарт для объектов компании, первый бесплатный: цена ремонта известна до начала работ, а не «потом разберёмся».</p>
+    <div class="steps">
+      <div class="step free rv"><b><i>1</i>Бесплатный замер</b><p>Выезжаем на объект в Нижнем Тагиле, снимаем размеры, слушаем, что хочется. Бесплатно и без обязательств.</p></div>
+      <div class="step rv"><b><i>2</i>Смета</b><p>Считаем работы и материалы по вашему объекту. Смета — до старта, а не «потом разберёмся».</p></div>
+      <div class="step rv"><b><i>3</i>Работы</b><p>Бригада на объекте, черновая и чистовая отделка, инженерные системы, электрика и санузлы — под ключ.</p></div>
+      <div class="step rv"><b><i>4</i>Сдача объекта</b><p>Сдаём работу, смотрим вместе, что осталось. После сдачи объекты компании в Тагиле заселяются.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="h2">Что <span>делаем</span></h2>
+    <p class="sub">Из объявления и группы компании: ремонт квартир и домов, отделочные работы всех видов, инженерные системы.</p>
+    <div class="facts">
+      <div class="fact rv"><b>4,9</b><small>рейтинг 2ГИС</small></div>
+      <div class="fact rv"><b>141</b><small>оценка клиентов</small></div>
+      <div class="fact rv"><b>139</b><small>отзывов</small></div>
+      <div class="fact rv"><b>90</b><small>фото работ в справочнике</small></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="h2">О <span>компании</span></h2>
+    <div class="about">
+      <div class="txt rv">
+        <p class="quote">«Строительная компания „Ремонт от А до Я" в Нижнем Тагиле сотворит для вас комфорт! Запишись на бесплатный замер по телефону: 89920116900»</p>
+        <p>Компания работает с квартирами и домами в Нижнем Тагиле: от черновой отделки до готового интерьера. В группе ВК — сданные объекты, розыгрыш сертификата на 50 000 рублей в честь дня рождения компании и записи на замер.</p>
+        <p>Смета — после замера, без «потом досчитаем». Работаем по договору, первый шаг — бесплатный выезд.</p>
+        <div class="cta" style="margin-top:6px">
+          <a class="btn amber" href="https://wa.me/79920116913" target="_blank" rel="noopener">Записаться на замер</a>
+          <a class="btn ghost" href="https://vk.ru/remontotadoya96" target="_blank" rel="noopener">Смотреть работы ВК</a>
+        </div>
+      </div>
+      <img src="img/process.jpg" alt="Электромонтаж на объекте компании" class="rv">
+    </div>
+  </section>
+
+  <section>
+    <h2 class="h2">Заявка <span>на бесплатный замер</span></h2>
+    <div class="formbox rv">
+      <h3>Записаться на замер</h3>
+      <p class="tip">Заявка уйдёт готовым текстом в WhatsApp — или позвоните сами. Замер бесплатный.</p>
+      <div class="fgrid">
+        <div><label>Ваше имя</label><input id="f-name" placeholder="Имя"></div>
+        <div><label>Телефон</label><input id="f-phone" type="tel" placeholder="+7 ..."></div>
+        <div><label>Что нужно</label>
+          <select id="f-type">
+            <option>Ремонт квартиры</option>
+            <option>Ремонт дома</option>
+            <option>Отделочные работы</option>
+            <option>Электрика / санузел</option>
+            <option>Другое</option>
+          </select>
+        </div>
+        <div><label>Удобное время звонка</label><input id="f-time" type="time"></div>
+        <div class="full"><label>Пара слов об объекте</label><textarea id="f-note" placeholder="Например: „однушка, 40 м², нужен капитальный ремонт"></textarea></div>
+      </div>
+      <div class="formactions">
+        <a class="btn amber" id="wa-send" href="#" target="_blank" rel="noopener">Отправить заявку в WhatsApp</a>
+        <a class="btn ghost" href="tel:+79920116913">Позвонить</a>
+        <a class="btn ghost" href="https://vk.ru/remontotadoya96" target="_blank" rel="noopener">Написать в ВК</a>
+      </div>
+      <p class="hint">Заявка уйдёт готовым текстом на +7 992 011-69-13. Второй номер — +7 992 011-69-00.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="h2">Где <span>мы</span></h2>
+    <div class="contacts">
+      <div class="cc rv"><b>Офис</b><p>Нижний Тагил,<br>Учительская, 12<br><small>офис 24, 2 этаж · открываемся в 10:00</small></p></div>
+      <div class="cc rv"><b>Связь</b><p>+7 992 011-69-13<br>+7 992 011-69-00</p></div>
+      <div class="cc rv"><b>Мессенджеры</b><p><small>WhatsApp, Telegram, Viber</small><br><a href="https://vk.ru/remontotadoya96" target="_blank" rel="noopener" style="color:var(--amber)">vk.ru/remontotadoya96</a></p></div>
+      <div class="cc rv"><b>Как найти</b><p><small>Откройте адрес на карте:</small><br><a href="https://yandex.ru/maps/?text=Нижний Тагил, Учительская 12" target="_blank" rel="noopener" style="color:var(--amber)">Учительская 12 на карте →</a></p></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>© Строительная компания «Ремонт от А до Я» · Нижний Тагил, Учительская, 12 · +7 992 011-69-13 · фото — работы компании из 2ГИС</footer>
+
+<script>
+(function(){
+  var items = [].slice.call(document.querySelectorAll('.rv'));
+  function chk(){
+    var h = window.innerHeight || document.documentElement.clientHeight;
+    items.forEach(function(el){ if(el.getBoundingClientRect().top < h - 60) el.classList.add('shown'); });
+  }
+  window.addEventListener('scroll', chk); chk();
+
+  var PHONE = '79920116913';
+  document.getElementById('wa-send').addEventListener('click', function(e){
+    e.preventDefault();
+    var t = 'Здравствуйте! Хочу записаться на бесплатный замер.';
+    var name = document.getElementById('f-name').value.trim();
+    var phone = document.getElementById('f-phone').value.trim();
+    var type = document.getElementById('f-type').value;
+    var time = document.getElementById('f-time').value;
+    var note = document.getElementById('f-note').value.trim();
+    if(name) t += '\nИмя: ' + name;
+    if(type) t += '\nЧто нужно: ' + type;
+    if(time) t += '\nУдобное время звонка: ' + time;
+    if(phone) t += '\nТелефон: ' + phone;
+    if(note) t += '\nОб объекте: ' + note;
+    window.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent(t), '_blank');
+  });
+})();
+</script>
+</body>
+</html>
