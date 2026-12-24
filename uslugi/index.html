@@ -3,57 +3,143 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Учёт клиентов и записи в Excel для бизнеса — Нижний Тагил | rabota-nt.ru</title>
-<meta name="description" content="Таблица учёта клиентов в Excel под ваш бизнес: записи, кто заплатил, кто должен, сумма за день и месяц. Готова за один день, 2 500 ₽, правки бесплатно. Нижний Тагил, работаю удалённо.">
-<meta name="keywords" content="учёт клиентов excel, таблица записей, excel для бизнеса, учёт записей салон, таблица автосервис, мастер таблиц">
+<title>Цифровой партнёр для малого бизнеса — сайт, учёт, цифры | Нижний Тагил</title>
+<meta name="description" content="Сайт под ключ за 3 дня, таблица учёта клиентов, разбор цифр и план роста для парикмахерских, автосервисов, кафе и магазинов. Работаю дистанционно, делаю с командой за вас. От 7 900 ₽.">
+<meta name="keywords" content="сайт для бизнеса под ключ, таблица учёта клиентов, crm для малого бизнеса, анализ бизнеса, сайт парикмахерской, сайт автосервиса, нижний тагил">
 <link rel="canonical" href="https://rabota-nt.ru/uslugi/">
 <style>
-  :root{--bg:#12100d;--card:#1e1a16;--line:#33291e;--amber:#e6a94e;--ink:#f2ede4;--muted:#b9ad9c}
+  :root{
+    --bg:#100e0b; --bg2:#171410; --card:#1d1913; --line:#332a1e;
+    --gold:#e0a95c; --gold2:#f2c787; --ink:#f3eee5; --muted:#b0a894;
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.55}
-  .wrap{max-width:860px;margin:0 auto;padding:22px 18px 46px}
-  .brand{font-family:Georgia;font-size:13px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
-  h1{font-size:clamp(26px,5vw,38px);margin:18px 0 8px;line-height:1.2}
-  h1 em{color:var(--amber);font-style:normal}
-  .lead{color:#d8cfbc;font-size:17px;max-width:56ch;margin:0 0 22px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0}
-  .card h2{margin:0 0 10px;font-size:19px;color:var(--amber)}
-  ul{margin:8px 0 0;padding-left:20px}
-  li{margin:6px 0}
-  .price{font-size:30px;font-weight:700;color:var(--amber);margin:6px 0 2px}
-  .price small{font-size:14px;color:var(--muted);font-weight:400}
-  .cta{display:inline-block;background:var(--amber);color:#241a05;font-weight:700;text-decoration:none;border-radius:10px;padding:14px 22px;font-size:17px;margin:10px 8px 4px 0}
-  .cta2{background:transparent;border:1px solid var(--amber);color:var(--amber)}
-  img.sample{width:100%;border-radius:10px;border:1px solid var(--line);margin:10px 0}
-  .note{color:var(--muted);font-size:13px;margin-top:18px}
-  hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6}
+  .wrap{max-width:920px;margin:0 auto;padding:26px 20px 60px}
+  a{color:inherit;text-decoration:none}
+  .brand{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .brand b{color:var(--gold)}
+  h1{font-size:clamp(28px,6vw,44px);line-height:1.15;margin:20px 0 10px}
+  h1 em{color:var(--gold);font-style:normal}
+  h2{font-size:clamp(22px,4vw,30px);margin:0 0 6px}
+  h2 em{color:var(--gold);font-style:normal}
+  .lead{color:#d8cdb8;font-size:17px;max-width:58ch}
+  .hero{padding:8px 0 26px;border-bottom:1px solid var(--line)}
+  .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 16px;color:var(--gold);font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:18px 0 4px}
+  section{padding:34px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .card h3{margin:0 0 8px;font-size:18px;color:var(--gold2)}
+  .card p{margin:0;color:#cfc4b0;font-size:14.5px}
+  .card .n{font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+  .pk{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--bg2)}
+  .pk.best{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;position:relative}
+  .pk.best::after{content:"выбор 7 из 10";position:absolute;top:-12px;right:18px;background:var(--gold);color:#231a08;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:999px}
+  .pk h3{margin:0 0 4px;font-size:20px}
+  .pk .price{font-size:34px;color:var(--gold);font-weight:700;margin:6px 0 14px}
+  .pk .price small{font-size:14px;color:var(--muted);font-weight:400}
+  .pk ul{margin:0 0 16px;padding-left:18px;color:#d8cdb8;font-size:14.5px}
+  .pk li{margin:7px 0}
+  .pk li b{color:var(--ink)}
+  .btn{display:inline-block;background:var(--gold);color:#231a08;font-weight:700;border-radius:12px;padding:15px 26px;font-size:16px;border:0;cursor:pointer}
+  .btn.ghost{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+  .cta{display:inline-block;background:var(--gold);color:#231a08;font-weight:700;text-decoration:none;border-radius:12px;padding:15px 28px;font-size:16px;margin:14px 10px 0 0}
+  .cta2{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+  .works{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .work{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .work b{color:var(--gold2)}
+  .work small{color:var(--muted);display:block;margin-top:4px}
+  .work a{color:var(--gold);font-size:13.5px;display:inline-block;margin-top:8px;border-bottom:1px dashed var(--gold)}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}
+  .faq summary{cursor:pointer;font-weight:700;color:var(--gold2)}
+  .faq p{color:#d3c8b4;font-size:14.5px;margin:10px 0 0}
+  .note{color:var(--muted);font-size:13.5px;border-left:3px solid var(--gold);padding:6px 0 6px 14px;margin-top:22px}
+  footer{border-top:1px solid var(--line);margin-top:34px;padding-top:20px;color:var(--muted);font-size:12.5px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <a class="brand" href="https://rabota-nt.ru/">← rabota-nt.ru</a>
-  <h1>Учёт клиентов и записи <em>в одной таблице</em> — за 1 день</h1>
-  <p class="lead">Для парикмахерской, барбершопа, маникюра, автосервиса, ателье, магазина. Вместо тетрадки и переписки в WhatsApp — одна таблица: кто записан, на когда, кто заплатил, сколько было за месяц. Открывается с телефона и с компьютера, ничего устанавливать не нужно.</p>
 
-  <img class="sample" src="img/table1.png" alt="Пример таблицы учёта клиентов — салон" onerror="this.style.display='none'">
-  <img class="sample" src="img/table2.png" alt="Пример таблицы учёта клиентов — автосервис" onerror="this.style.display='none'">
+  <div class="brand"><a href="https://rabota-nt.ru/">rabota-nt.ru</a> · <b>цифровой партнёр для бизнеса</b> · нижний тагил</div>
 
-  <div class="card">
-    <h2>Что внутри таблицы</h2>
-    <ul>
-      <li>записи клиентов на неделю вперёд;</li>
-      <li>отметка «оплатил / в долг»;</li>
-      <li>сумма за день, неделю и месяц — считается сама;</li>
-      <li>средний чек и повторные визиты.</li>
-    </ul>
-    <div class="price">2 500 ₽ <small>один раз · правки бесплатно, пока не станет удобно</small></div>
-  </div>
+  <section class="hero">
+    <div class="pill">для парикмахерских, автосервисов, кафе и магазинов</div>
+    <h1>Берём ваш бизнес на цифры: <em>сайт, учёт, план роста</em> — за 3 дня</h1>
+    <p class="lead">Вы делаете свою работу. Мы делаем всё, что вокруг неё: сайт, который приводит записи, таблица, где видно кто записан и кто должен, разбор цифр и понятный план «что делать в этом месяце, чтобы зарабатывать больше».</p>
+    <a class="cta" href="https://wa.me/79221702425?text=Здравствуйте! Хочу обсудить цифровой контур для моего бизнеса">Обсудить мой бизнес →</a>
+    <a class="cta cta2" href="#pakety">Смотреть пакеты</a>
+  </section>
 
-  <a class="cta" href="https://wa.me/79221702425?text=Здравствуйте! Хочу таблицу учёта клиентов для моего бизнеса">Написать в WhatsApp →</a>
-  <a class="cta cta2" href="tel:+79221702425">Позвонить</a>
+  <section>
+    <h2>Что вы получаете <em>под ключ</em></h2>
+    <div class="grid">
+      <div class="card"><div class="n">01</div><h3>Сайт, который продаёт</h3><p>Витрина с вашими услугами, ценами и кнопкой «записаться» в WhatsApp. Открывается с телефона за секунду. Публикуем за вас.</p></div>
+      <div class="card"><div class="n">02</div><h3>Учёт вместо тетрадки</h3><p>Таблица: кто записан, кто заплатил, кто должен. Сумма за день и за месяц считается сама. Открывается с телефона.</p></div>
+      <div class="card"><div class="n">03</div><h3>Цифры и план</h3><p>Раз в месяц — разбор: сколько пришло, что продаётся, где теряются деньги, что поднять в цене, что убрать. План на месяц — списком из 3 действий.</p></div>
+    </div>
+  </section>
 
-  <hr>
-  <p class="note">Делает Алексей, Нижний Тагил. Работаю дистанционно, пример покажу за 10 минут — напишите, что у вас за бизнес, и я пришлю снимок таблицы.</p>
+  <section id="pakety">
+    <h2>Пакеты <em>и цены</em></h2>
+    <p class="lead" style="font-size:15px">Без «позвоните, расскажем». Всё видно сразу.</p>
+    <div class="grid" style="gap:18px">
+      <div class="pk">
+        <h3>Старт</h3>
+        <div class="price">7 900 ₽ <small>· за 3 дня</small></div>
+        <ul>
+          <li><b>Сайт-визитка</b> под ключ: услуги, цены, фото, кнопка «записаться»</li>
+          <li>Публикация на нашем домене (или ваш домен +3 000 ₽)</li>
+          <li>2 раунда правок после сдачи</li>
+        </ul>
+        <a class="btn ghost" href="https://wa.me/79221702425?text=Здравствуйте! Интересует пакет Старт (сайт под ключ)">Хочу Старт</a>
+      </div>
+      <div class="pk best">
+        <h3>Профи</h3>
+        <div class="price">19 900 ₽ <small>· за 5 дней</small></div>
+        <ul>
+          <li>Всё из «Старт»</li>
+          <li><b>Таблица учёта</b> клиентов и записей под ваш бизнес</li>
+          <li>Первый <b>разбор цифр</b> (30 минут по видеосвязи или лично в Тагиле)</li>
+          <li>План «3 действия на месяц» — письменно</li>
+          <li>1 месяц правок бесплатно</li>
+        </ul>
+        <a class="btn" href="https://wa.me/79221702425?text=Здравствуйте! Интересует пакет Профи (сайт + учёт + разбор)">Хочу Профи</a>
+      </div>
+      <div class="pk">
+        <h3>Партнёр</h3>
+        <div class="price">34 900 ₽ <small>· + 2 900 ₽/мес поддержка</small></div>
+        <ul>
+          <li>Всё из «Профи»</li>
+          <li><b>Аудит бизнеса</b>: цены, услуги, акции, конкуренты в вашем районе</li>
+          <li>Помесячное сопровождение: правки сайта, свежая таблица, разбор цифр</li>
+          <li>Приоритетные ответы в WhatsApp в течение дня</li>
+        </ul>
+        <a class="btn ghost" href="https://wa.me/79221702425?text=Здравствуйте! Интересует пакет Партнёр (аудит + сопровождение)">Хочу Партнёр</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Примеры <em>наших сайтов</em> — живые, можно тыкать</h2>
+    <div class="works">
+      <div class="work"><b>Барбершоп MARDAKI</b><small>Мастера, цены, запись, награды 2ГИС</small><a href="https://rabota-nt.ru/mardaki/">открыть →</a></div>
+      <div class="work"><b>Кофейня «Да, давай!»</b><small>Атмосфера, карточки кофе, 4,9 на 2ГИС</small><a href="https://rabota-nt.ru/dadavai/">открыть →</a></div>
+      <div class="work"><b>«Ремонт от А до Я»</b><small>Стройка: работы, этапы, заявка в WhatsApp</small><a href="https://rabota-nt.ru/remont_adoy/">открыть →</a></div>
+      <div class="work"><b>«Вкус Ташкента»</b><small>Наборы, меню, доставка в Telegram</small><a href="https://rabota-nt.ru/vkus/">открыть →</a></div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>Частые <em>вопросы</em></h2>
+    <details><summary>Мне нужно что-то готовить заранее?</summary><p>Нет. Достаточно сказать, что у вас за бизнес, и скинуть фото работ / прайс из переписки, если есть. Остальное соберём сами и согласуем с вами.</p></details>
+    <details><summary>Это сайт навсегда мой?</summary><p>Да, всё, что сделано, — ваше. Файлы страницы отдаём по запросу, перенос на любой домен — без ограничений.</p></details>
+    <details><summary>А бухгалтерию вы ведёте?</summary><p>Нет. Официальную отчётность и налоги ведёт ваш бухгалтер — мы за это не отвечаем. Наша зона: ваши внутренние цифры (кто пришёл, кто заплатил, что продаётся) и понятный план действий. Управленческий учёт и понимание юнит-экономики — да; сдача отчётности — нет.</p></details>
+    <details><summary>Как происходит оплата?</summary><p>50% на старте, 50% после сдачи. Работаем официально как самозанятые — чек «Мой налог» при полной оплате.</p></details>
+    <details><summary>Я в другом городе, не в Тагиле. Подойдёт?</summary><p>Да, вся работа — по телефону/WhatsApp/видеосвязи. Личная встреча возможна в Нижнем Тагиле.</p></details>
+  </section>
+
+  <div class="note">Делает команда из Нижнего Тагила: инженер с 20-летним стажем + AI-инструменты, поэтому быстро и дешевле студий. Работаем официально (самозанятость), чек — по запросу.</div>
+
+  <footer>© 2026 rabota-nt.ru/uslugi · WhatsApp +7 922 170-24-25 · Нижний Тагил</footer>
 </div>
 </body>
 </html>
